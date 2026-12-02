@@ -71,7 +71,7 @@ html {
   text-size-adjust: 100%;
   -webkit-text-size-adjust: 100%;
   overflow-x: hidden;
-  scroll-padding-top: 90px;
+  scroll-padding-top: calc(var(--nav-height) + 16px);
 }
 
 body {
@@ -83,7 +83,7 @@ body {
   max-width: 100%;
   width: 100%;
   position: relative;
-  padding-top: 75px;
+  padding-top: var(--nav-height);
 
 }
 
@@ -135,7 +135,7 @@ button {
   left: 0;
   right: 0;
   width: 100%;
-  z-index: 9999;
+  z-index: 100;
   background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -2179,3 +2179,782 @@ textarea.form-control {
 @media (max-width: 900px) { .sample-videos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .about-perks-list { grid-template-columns: 1fr; } }
 @media (max-width: 600px) { .tasks-grid { grid-template-columns: minmax(0, 1fr); } .sample-videos-grid { gap: 12px; } .sample-video-card figcaption { padding: 10px; } .sample-video-card figcaption strong { font-size: .82rem; } }
 @media (max-width: 360px) { .sample-videos-grid { grid-template-columns: 1fr; } }
+
+/* Final integration: fixed header, sample videos and responsive layout */
+.navbar { padding: 12px 0; }
+.navbar .nav-container { gap: 16px; }
+.brand-logo, .nav-actions { flex-shrink: 0; }
+.nav-links { gap: clamp(4px, 1vw, 14px); }
+.nav-links li a { white-space: nowrap; padding: 8px; font-size: .88rem; }
+.mobile-drawer-overlay { z-index: 200; }
+.mobile-drawer { z-index: 210; }
+.modal-overlay { z-index: 300; }
+.modal-card { max-height: calc(100dvh - 32px); overflow-y: auto; }
+.sample-video-card video { aspect-ratio: 16 / 10; background: #10251c; }
+.sample-video-card figcaption { overflow-wrap: anywhere; }
+.about-perks-list li svg { flex-shrink: 0; }
+.form-control { min-width: 0; width: 100%; }
+:focus-visible { outline: 2px solid var(--primary-green); outline-offset: 3px; }
+@media (max-width: 1100px) { .desktop-nav { display: none; } .btn-hamburger { display: flex; } }
+@media (max-width: 600px) { .sample-videos-grid { grid-template-columns: 1fr; } .sample-video-card video { aspect-ratio: 16 / 9; } .navbar .nav-container { gap: 8px; } .nav-actions { gap: 6px; } .brand-logo .brand-text { font-size: 1.15rem; } .nav-actions .btn-login-outline { padding: 8px 14px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+
+
+/* Hero Rate Badge - Stable Design */
+
+.hero-rate-badge {
+  animation: none !important;
+  transition: none !important;
+  transform: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.hero-rate-badge *,
+.hero-rate-badge::before,
+.hero-rate-badge::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+.badge-rays,
+.badge-rays .ray,
+.badge-coin-wrap,
+.badge-coin-icon,
+.badge-amount {
+  animation: none !important;
+  opacity: 1 !important;
+}
+
+/* =========================================================
+   AVAILABLE VIDEO TASKS - UPDATED DESIGN
+   ========================================================= */
+
+.tasks-section {
+  position: relative;
+  padding: 72px 0;
+  background: #f7fcf9;
+}
+
+/* Category Filter Bar */
+
+.tasks-filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 28px 0;
+}
+
+.task-filter-btn {
+  padding: 11px 19px;
+  border: 1px solid #dce9e2;
+  border-radius: 50px;
+  background: #ffffff;
+  color: #475569;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background 0.25s ease,
+              color 0.25s ease,
+              border-color 0.25s ease;
+}
+
+.task-filter-btn:hover {
+  color: #028853;
+  background: #ebfbf4;
+  border-color: #028853;
+}
+
+.task-filter-btn.active {
+  background: #028853;
+  border-color: #028853;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(2, 136, 83, 0.15);
+}
+
+/* Tasks Grid */
+
+.tasks-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+
+/* Individual Task Card */
+
+.task-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 180px;
+  height: 100%;
+  gap: 12px;
+  padding: 22px;
+  border: 1px solid #e0ece5;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 4px 16px rgba(15, 31, 23, 0.035);
+  transition: transform 0.25s ease,
+              border-color 0.25s ease,
+              box-shadow 0.25s ease;
+}
+
+.task-card:hover {
+  transform: translateY(-4px);
+  border-color: #9ed9ba;
+  box-shadow: 0 10px 25px rgba(2, 136, 83, 0.09);
+}
+
+/* Important: Hidden Tasks */
+
+.task-card[hidden],
+.tasks-more-btn[hidden] {
+  display: none !important;
+}
+
+/* Card Header */
+
+.task-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 0;
+}
+
+/* Category Label */
+
+.task-category-tag {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 6px 11px;
+  background: #e8f8ef;
+  color: #027347;
+  border-radius: 7px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* Task Number */
+
+.task-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: #f1f8f4;
+  color: #028853;
+  font-size: 0.8rem;
+  font-weight: 800;
+  font-family: var(--font-heading);
+  flex-shrink: 0;
+}
+
+/* Kitchen Category */
+
+.task-card[data-category="kitchen"] .task-category-tag {
+  background: #fff5e7;
+  color: #a65d0a;
+}
+
+/* Outdoor Category */
+
+.task-card[data-category="outdoor"] .task-category-tag {
+  background: #eaf3ff;
+  color: #245fa7;
+}
+
+/* Task Title */
+
+.task-card-title {
+  margin: 0;
+  color: #14251c;
+  font-family: var(--font-heading);
+  font-size: 1.06rem;
+  font-weight: 750;
+  line-height: 1.45;
+}
+
+/* Task Description */
+
+.task-card-desc {
+  color: #64748b;
+  font-size: 0.88rem;
+  font-weight: 400;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* Show More Button */
+
+.tasks-more-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 28px;
+}
+
+.tasks-more-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 150px;
+  min-height: 46px;
+  padding: 12px 24px;
+  background: #ffffff;
+  border: 1.5px solid #028853;
+  border-radius: 50px;
+  color: #028853;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.25s ease,
+              color 0.25s ease,
+              box-shadow 0.25s ease;
+}
+
+.tasks-more-btn:hover {
+  background: #028853;
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(2, 136, 83, 0.15);
+}
+
+.task-filter-btn:focus-visible,
+.tasks-more-btn:focus-visible {
+  outline: 3px solid #9ed9ba;
+  outline-offset: 3px;
+}
+
+/* =========================================================
+   TABLET RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 991px) {
+
+  .tasks-section {
+    padding: 56px 0;
+  }
+
+  .tasks-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .task-card {
+    padding: 20px;
+  }
+
+}
+
+/* =========================================================
+   MOBILE RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+  .tasks-section {
+    padding: 44px 0;
+  }
+
+  .tasks-filter-bar {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 4px 2px 10px;
+    margin: 20px 0;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .tasks-filter-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .task-filter-btn {
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: 10px 15px;
+    font-size: 0.78rem;
+  }
+
+  .tasks-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .task-card {
+    padding: 18px;
+    min-height: auto;
+    gap: 10px;
+    border-radius: 14px;
+  }
+
+  .task-card-title {
+    font-size: 1rem;
+  }
+
+  .task-card-desc {
+    font-size: 0.85rem;
+    line-height: 1.65;
+  }
+
+  .task-category-tag {
+    font-size: 0.68rem;
+    padding: 5px 9px;
+  }
+
+  .task-number {
+    min-width: 28px;
+    height: 28px;
+    font-size: 0.75rem;
+  }
+
+  .tasks-more-wrap {
+    margin-top: 22px;
+  }
+
+  .tasks-more-btn {
+    width: 100%;
+    max-width: 240px;
+  }
+
+  .task-card:hover {
+    transform: none;
+  }
+
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .task-card,
+  .task-filter-btn,
+  .tasks-more-btn {
+    animation: none !important;
+    transition: none !important;
+  }
+
+}
+
+/* =========================================================
+   CONTACT SECTION - GOOGLE MAP & LAYOUT
+   ========================================================= */
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 24px;
+}
+
+/* Left Side Cards */
+
+.contact-info-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.contact-item-card {
+  flex: 0 0 auto;
+}
+
+.contact-item-details {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.contact-item-details a {
+  color: #028853;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.contact-item-details a:hover {
+  color: #016b41;
+  text-decoration: underline;
+}
+
+.contact-response-time {
+  font-size: 0.78rem;
+  color: #64748b;
+  margin-top: 3px;
+}
+
+/* =========================================================
+   GOOGLE MAP CARD
+   ========================================================= */
+
+.contact-map-card {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  background: #ffffff;
+  border: 1px solid #dcece3;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(2, 136, 83, 0.05);
+  overflow: hidden;
+}
+
+/* Map Header */
+
+.contact-map-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.contact-map-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.contact-map-heading svg {
+  width: 20px;
+  height: 20px;
+  color: #028853;
+  flex-shrink: 0;
+}
+
+.contact-map-heading h4 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #0f1f17;
+}
+
+/* Get Directions Link */
+
+.contact-map-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 12px;
+  background: #ebfbf4;
+  border: 1px solid #d2efdf;
+  border-radius: 8px;
+  color: #028853;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s ease,
+              color 0.2s ease;
+}
+
+.contact-map-link:hover {
+  background: #028853;
+  color: #ffffff;
+}
+
+/* Embedded Google Map */
+
+.contact-map-frame {
+  position: relative;
+  width: 100%;
+  min-height: 180px;
+  height: 180px;
+  border: 1px solid #e5ede8;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #f1f5f3;
+}
+
+.contact-map-frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Right Side Contact Form */
+
+.contact-form-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+}
+
+.contact-form-card form {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.contact-form-card textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.contact-form-card .btn-form-submit {
+  margin-top: auto;
+}
+
+/* =========================================================
+   TABLET & MOBILE RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .contact-info-cards {
+    gap: 12px;
+  }
+
+  .contact-map-frame {
+    height: 200px;
+    min-height: 200px;
+  }
+
+  .contact-form-card {
+    height: auto;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .contact-grid {
+    gap: 16px;
+  }
+
+  .contact-map-card {
+    padding: 12px;
+    border-radius: 12px;
+  }
+
+  .contact-map-frame {
+    height: 170px;
+    min-height: 170px;
+    border-radius: 8px;
+  }
+
+  .contact-map-heading h4 {
+    font-size: 0.85rem;
+  }
+
+  .contact-map-link {
+    font-size: 0.7rem;
+    padding: 7px 10px;
+  }
+
+}
+
+
+/* =========================================================
+   SAMPLE VIDEOS - AUTO PLAY & HOVER EFFECTS
+   ========================================================= */
+
+.sample-videos-section {
+  padding: 60px 0;
+  background: #ffffff;
+}
+
+.sample-videos-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 20px;
+}
+
+/* Video Card */
+
+.sample-video-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  background: #ffffff;
+  border: 1px solid #dce9e2;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 4px 18px rgba(2, 136, 83, 0.05);
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* Smooth Card Hover */
+
+@media (hover: hover) {
+
+  .sample-video-card:hover {
+    transform: translateY(-5px);
+    border-color: #028853;
+    box-shadow: 0 12px 28px rgba(2, 136, 83, 0.12);
+  }
+
+}
+
+/* Currently Playing Video */
+
+.sample-video-card.is-playing {
+  border-color: #028853;
+  box-shadow: 0 6px 22px rgba(2, 136, 83, 0.12);
+}
+
+/* Video Player */
+
+.sample-video-card video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: #0f1f17;
+  border: none;
+  border-radius: 0;
+  cursor: pointer;
+}
+
+/* Video Description Area */
+
+.sample-video-card figcaption {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
+  gap: 9px;
+  padding: 18px;
+}
+
+/* Category Label */
+
+.sample-video-card figcaption span {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 6px 10px;
+  background: #ebfbf4;
+  border-radius: 7px;
+  color: #028853;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* Video Title */
+
+.sample-video-card figcaption strong {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 750;
+  color: #0f1f17;
+  line-height: 1.45;
+}
+
+/* Video Description */
+
+.sample-video-desc {
+  margin: 0;
+  color: #64748b;
+  font-size: 0.82rem;
+  line-height: 1.65;
+  font-weight: 400;
+}
+
+/* Tablet Responsive */
+
+@media (max-width: 991px) {
+
+  .sample-videos-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .sample-videos-section {
+    padding: 50px 0;
+  }
+
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 600px) {
+
+  .sample-videos-section {
+    padding: 40px 0;
+  }
+
+  .sample-videos-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .sample-video-card {
+    border-radius: 12px;
+  }
+
+  .sample-video-card figcaption {
+    padding: 12px;
+    gap: 7px;
+  }
+
+  .sample-video-card figcaption span {
+    font-size: 0.63rem;
+    padding: 4px 7px;
+  }
+
+  .sample-video-card figcaption strong {
+    font-size: 0.85rem;
+  }
+
+  .sample-video-desc {
+    font-size: 0.75rem;
+    line-height: 1.55;
+  }
+
+}
+
+/* Small Mobile */
+
+@media (max-width: 360px) {
+
+  .sample-videos-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .sample-video-card {
+    transition: none;
+  }
+
+  .sample-video-card:hover {
+    transform: none;
+  }
+
+}

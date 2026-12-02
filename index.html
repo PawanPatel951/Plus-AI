@@ -44,8 +44,9 @@
       <nav class="desktop-nav" aria-label="Main Navigation">
         <ul class="nav-links">
           <li><a href="#home" class="active">Home</a></li>
-          <li><a href="#tasks">Tasks</a></li>
           <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="#sample-videos">Samples</a></li>
+          <li><a href="#tasks">Tasks</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="#faq">FAQ</a></li>
           <li><a href="#contact">Contact</a></li>
@@ -55,7 +56,7 @@
       <!-- Right Nav Controls (Login + Hamburger on Mobile) -->
       <div class="nav-actions">
         <button class="btn-login-outline btn-open-login" type="button">Login</button>
-        <button class="btn-hamburger" id="btnHamburger" aria-label="Open Navigation Menu" aria-expanded="false" type="button">
+        <button class="btn-hamburger" id="btnHamburger" aria-label="Open Navigation Menu" aria-expanded="false" aria-controls="mobileDrawer" type="button">
           <span class="hamburger-box">
             <span class="hamburger-inner"></span>
           </span>
@@ -87,8 +88,9 @@
 
     <ul class="drawer-nav-list">
       <li><a href="#home">Home <span class="nav-arrow">›</span></a></li>
-      <li><a href="#tasks">Tasks <span class="nav-arrow">›</span></a></li>
       <li><a href="#how-it-works">How It Works <span class="nav-arrow">›</span></a></li>
+      <li><a href="#sample-videos">Samples <span class="nav-arrow">›</span></a></li>
+      <li><a href="#tasks">Tasks <span class="nav-arrow">›</span></a></li>
       <li><a href="#about">About <span class="nav-arrow">›</span></a></li>
       <li><a href="#faq">FAQ <span class="nav-arrow">›</span></a></li>
       <li><a href="#contact">Contact Us <span class="nav-arrow">›</span></a></li>
@@ -121,7 +123,7 @@
           <h1 class="hero-title">
             Join Plus AI &amp;
             <span class="headline-block">Get Paid</span>
-            <span class="price-highlight">₹350/Hour</span>
+            <span class="price-highlight"><span class="price-val">₹350</span>/Hour</span>
             <span class="headline-block">for Your Videos</span>
           </h1>
 
@@ -330,7 +332,7 @@
               </svg>
             </div>
             <h3 class="step-title">Earn</h3>
-            <p class="step-desc">Get paid ₹350 per hour for your approved videos.</p>
+            <p class="step-desc">Get paid per hour for your approved videos.</p>
           </div>
         </div>
       </div>
@@ -339,48 +341,178 @@
     <!-- ====================================================================
          SECTION: SAMPLE VIDEOS (Replaceable sources)
          ==================================================================== -->
-    <section class="features-section sample-videos-section" id="sample-videos">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-title-wrap"><span class="title-dash"></span><h2 class="section-title">Sample Videos</h2></div>
-          <p class="section-subtitle">Explore example recordings to see how everyday activities can be captured.</p>
-        </div>
-        <div class="sample-videos-grid">
-          <figure class="sample-video-card">
-            <video controls playsinline preload="none" poster="assets/videos/sample1.jpg" aria-label="Sample recording 1">
-              <!-- Replace this source URL with your final video URL. -->
-              <source src="assets/videos/record1.mp4" type="video/mp4">
-              Your browser does not support embedded video.
-            </video>
-            <figcaption><span>Sample 01</span><strong>Recording Example 1</strong></figcaption>
-          </figure>
-          <figure class="sample-video-card">
-            <video controls playsinline preload="none" poster="assets/videos/sample2.jpg" aria-label="Sample recording 2">
-              <!-- Replace this source URL with your final video URL. -->
-              <source src="assets/videos/record2.mp4" type="video/mp4">
-              Your browser does not support embedded video.
-            </video>
-            <figcaption><span>Sample 02</span><strong>Recording Example 2</strong></figcaption>
-          </figure>
-          <figure class="sample-video-card">
-            <video controls playsinline preload="none" poster="assets/videos/sample3.jpg" aria-label="Sample recording 3">
-              <!-- Replace this source URL with your final video URL. -->
-              <source src="assets/videos/record3.mp4" type="video/mp4">
-              Your browser does not support embedded video.
-            </video>
-            <figcaption><span>Sample 03</span><strong>Recording Example 3</strong></figcaption>
-          </figure>
-          <figure class="sample-video-card">
-            <video controls playsinline preload="none" poster="assets/videos/sample4.jpg" aria-label="Sample recording 4">
-              <!-- Replace this source URL with your final video URL. -->
-              <source src="assets/videos/record4.mp4" type="video/mp4">
-              Your browser does not support embedded video.
-            </video>
-            <figcaption><span>Sample 04</span><strong>Recording Example 4</strong></figcaption>
-          </figure>
-        </div>
+   <!-- =========================================================
+     SECTION: SAMPLE VIDEOS
+     ========================================================= -->
+
+<section class="features-section sample-videos-section" id="sample-videos">
+  <div class="container">
+
+    <!-- Section Heading -->
+    <div class="section-header">
+      <div class="section-title-wrap">
+        <span class="title-dash"></span>
+        <h2 class="section-title">Sample Videos</h2>
       </div>
-    </section>
+
+      <p class="section-subtitle">
+        Explore first-person video examples of everyday
+        Indian activities for AI and robot training.
+      </p>
+    </div>
+
+    <!-- Sample Videos Grid -->
+    <div class="sample-videos-grid">
+
+      <!-- =================================================
+           SAMPLE 01: ORGANIZING THE REFRIGERATOR
+           ================================================= -->
+
+      <figure class="sample-video-card">
+
+        <video
+          controls
+          playsinline
+          preload="metadata"
+          aria-label="Organizing the Refrigerator">
+
+          <source
+            src="video/Organizing the Refrigerator.mp4"
+            type="video/mp4">
+
+          Your browser does not support embedded video.
+
+        </video>
+
+        <figcaption>
+
+          <span>Cooking &amp; Kitchen</span>
+
+          <strong>Organizing the Refrigerator</strong>
+
+          <p class="sample-video-desc">
+            Arranging fruits, vegetables, and food items
+            neatly inside the refrigerator.
+          </p>
+
+        </figcaption>
+
+      </figure>
+
+
+      <!-- =================================================
+           SAMPLE 02: SWEEPING THE FLOOR
+           ================================================= -->
+
+      <figure class="sample-video-card">
+
+        <video
+          controls
+          playsinline
+          preload="metadata"
+          aria-label="Sweeping the Floor">
+
+          <source
+            src="video/Sweeping-the-Floor.mp4"
+            type="video/mp4">
+
+          Your browser does not support embedded video.
+
+        </video>
+
+        <figcaption>
+
+          <span>Indoor Living</span>
+
+          <strong>Sweeping the Floor</strong>
+
+          <p class="sample-video-desc">
+            Capturing everyday floor-cleaning activities
+            using a traditional Indian broom.
+          </p>
+
+        </figcaption>
+
+      </figure>
+
+
+      <!-- =================================================
+           SAMPLE 03: FOLDING CLOTHES
+           ================================================= -->
+
+      <figure class="sample-video-card">
+
+        <video
+          controls
+          playsinline
+          preload="metadata"
+          aria-label="Folding Clothes">
+
+          <source
+            src="video/Folding Clothes.mp4"
+            type="video/mp4">
+
+          Your browser does not support embedded video.
+
+        </video>
+
+        <figcaption>
+
+          <span>Indoor Living</span>
+
+          <strong>Folding Clothes</strong>
+
+          <p class="sample-video-desc">
+            Capturing natural hand movements while
+            folding and organizing everyday clothing.
+          </p>
+
+        </figcaption>
+
+      </figure>
+
+
+      <!-- =================================================
+           SAMPLE 04: CUTTING VEGETABLES
+           ================================================= -->
+
+      <figure class="sample-video-card">
+
+        <video
+          controls
+          playsinline
+          preload="metadata"
+          aria-label="Cutting Vegetables">
+
+          <source
+            src="video/Cutting Vegetables.mp4"
+            type="video/mp4">
+
+          Your browser does not support embedded video.
+
+        </video>
+
+        <figcaption>
+
+          <span>Cooking &amp; Kitchen</span>
+
+          <strong>Cutting Vegetables</strong>
+
+          <p class="sample-video-desc">
+            Recording everyday kitchen activities while
+            safely cutting and preparing vegetables.
+          </p>
+
+        </figcaption>
+
+      </figure>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- END: SAMPLE VIDEOS SECTION -->
 
     <!-- ====================================================================
          SECTION: CALL TO ACTION BANNER (Green Rounded Container)
@@ -411,86 +543,428 @@
       </div>
     </section>
 
-    <!-- ====================================================================
-         SECTION: TASKS (Requested 'Task' Nav Item)
-         ==================================================================== -->
-    <section class="tasks-section" id="tasks">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-title-wrap">
-            <span class="title-dash"></span>
-            <h2 class="section-title">Available Video Tasks</h2>
-          </div>
-          <p class="section-subtitle">Explore everyday activities suitable for first-person video recording.</p>
-        </div>
+    <!-- =========================================================
+     SECTION: AVAILABLE VIDEO TASKS
+     ========================================================= -->
 
-        <!-- Task Category Filters -->
-        <div class="tasks-filter-bar" role="tablist" aria-label="Task categories">
-          <button class="task-filter-btn active" data-filter="all" role="tab" aria-selected="true">All Tasks</button>
-          <button class="task-filter-btn" data-filter="indoor" role="tab" aria-selected="false">Indoor Living</button>
-          <button class="task-filter-btn" data-filter="kitchen" role="tab" aria-selected="false">Kitchen &amp; Cooking</button>
-          <button class="task-filter-btn" data-filter="outdoor" role="tab" aria-selected="false">Outdoor Walking</button>
-        </div>
+<section class="tasks-section" id="tasks">
+  <div class="container">
 
-        <!-- Tasks Grid -->
-        <div class="tasks-grid" id="tasksGrid">
-          <!-- Task 1 -->
-          <div class="task-card" data-category="indoor">
-            <div class="task-card-header">
-              <span class="task-category-tag">Indoor Living</span>
-            </div>
-            <h4 class="task-card-title">Living Room Object Organizing</h4>
-            <p class="task-card-desc">Record a 30-minute first-person video tidying up cushions, arranging books, and handling remote controls.</p>
-            <div class="task-card-meta">
-              <span>Required: Phone + Head Mount</span>
-              <span>Approval: 24 hrs</span>
-            </div>
-          </div>
-
-          <!-- Task 2 -->
-          <div class="task-card" data-category="kitchen">
-            <div class="task-card-header">
-              <span class="task-category-tag">Kitchen &amp; Cooking</span>
-            </div>
-            <h4 class="task-card-title">Meal Preparation &amp; Utensil Grip</h4>
-            <p class="task-card-desc">Record everyday Indian kitchen activities: cutting vegetables, using spices, stirring tea, and washing dishes.</p>
-            <div class="task-card-meta">
-              <span>Required: Phone + Head Mount</span>
-              <span>Approval: 24 hrs</span>
-            </div>
-          </div>
-
-          <!-- Task 3 -->
-          <div class="task-card" data-category="outdoor">
-            <div class="task-card-header">
-              <span class="task-category-tag">Outdoor Walking</span>
-            </div>
-            <h4 class="task-card-title">Neighborhood &amp; Market Walkthrough</h4>
-            <p class="task-card-desc">Walk through local sidewalks, grocery shops, and staircases. Helps train autonomous robot navigation in diverse environments.</p>
-            <div class="task-card-meta">
-              <span>Required: Daytime Daylight</span>
-              <span>Approval: 12 hrs</span>
-            </div>
-          </div>
-
-          <!-- Task 4 -->
-          <div class="task-card" data-category="indoor">
-            <div class="task-card-header">
-              <span class="task-category-tag">Indoor Living</span>
-            </div>
-            <h4 class="task-card-title">Home Office Desk &amp; Typing Setup</h4>
-            <p class="task-card-desc">Capture hand-eye coordination while opening drawers, typing on keyboards, writing on notebooks, and packing bags.</p>
-            <div class="task-card-meta">
-              <span>Required: Phone + Head Mount</span>
-              <span>Approval: 24 hrs</span>
-            </div>
-          </div>
-        </div>
-        <div class="tasks-more-wrap">
-          <button class="tasks-more-btn" id="tasksMore" type="button" aria-controls="tasksGrid" aria-expanded="false" hidden>Show More <span aria-hidden="true">↓</span></button>
-        </div>
+    <!-- Section Heading -->
+    <div class="section-header">
+      <div class="section-title-wrap">
+        <span class="title-dash"></span>
+        <h2 class="section-title">Available Video Tasks</h2>
       </div>
-    </section>
+
+      <p class="section-subtitle">
+        Explore everyday Indian activities suitable for
+        first-person video recording and AI training.
+      </p>
+    </div>
+
+    <!-- Task Category Filters -->
+    <div class="tasks-filter-bar"
+         role="group"
+         aria-label="Task categories">
+
+      <button class="task-filter-btn active"
+              data-filter="all"
+              type="button"
+              aria-pressed="true">
+        All Tasks
+      </button>
+
+      <button class="task-filter-btn"
+              data-filter="indoor"
+              type="button"
+              aria-pressed="false">
+        Indoor Living
+      </button>
+
+      <button class="task-filter-btn"
+              data-filter="kitchen"
+              type="button"
+              aria-pressed="false">
+        Cooking &amp; Kitchen
+      </button>
+
+      <button class="task-filter-btn"
+              data-filter="outdoor"
+              type="button"
+              aria-pressed="false">
+        Outdoor &amp; Daily Activities
+      </button>
+
+    </div>
+
+    <!-- Tasks Grid -->
+    <div class="tasks-grid" id="tasksGrid">
+
+      <!-- =============================================
+           CATEGORY 01: INDOOR LIVING
+           ============================================= -->
+
+      <!-- Task 01 -->
+      <div class="task-card" data-category="indoor">
+        <div class="task-card-header">
+          <span class="task-category-tag">Indoor Living</span>
+          <span class="task-number">01</span>
+        </div>
+
+        <h4 class="task-card-title">Making the Bed</h4>
+
+        <p class="task-card-desc">
+          Spread the bedsheet, arrange pillows, and fold
+          the blanket neatly.
+        </p>
+      </div>
+
+      <!-- Task 02 -->
+      <div class="task-card" data-category="indoor">
+        <div class="task-card-header">
+          <span class="task-category-tag">Indoor Living</span>
+          <span class="task-number">02</span>
+        </div>
+
+        <h4 class="task-card-title">Folding Clothes</h4>
+
+        <p class="task-card-desc">
+          Fold shirts, trousers, towels, and other
+          everyday clothing.
+        </p>
+      </div>
+
+      <!-- Task 03 -->
+      <div class="task-card" data-category="indoor">
+        <div class="task-card-header">
+          <span class="task-category-tag">Indoor Living</span>
+          <span class="task-number">03</span>
+        </div>
+
+        <h4 class="task-card-title">Sweeping the Floor</h4>
+
+        <p class="task-card-desc">
+          Use a traditional Indian broom to sweep
+          a room or hallway.
+        </p>
+      </div>
+
+      <!-- Task 04 -->
+      <div class="task-card" data-category="indoor">
+        <div class="task-card-header">
+          <span class="task-category-tag">Indoor Living</span>
+          <span class="task-number">04</span>
+        </div>
+
+        <h4 class="task-card-title">Mopping the Floor</h4>
+
+        <p class="task-card-desc">
+          Prepare a bucket and mop, then clean
+          a tiled or cement floor.
+        </p>
+      </div>
+
+      <!-- Task 05 -->
+      <div class="task-card" data-category="indoor">
+        <div class="task-card-header">
+          <span class="task-category-tag">Indoor Living</span>
+          <span class="task-number">05</span>
+        </div>
+
+        <h4 class="task-card-title">Organizing Footwear</h4>
+
+        <p class="task-card-desc">
+          Collect shoes and sandals and arrange
+          them neatly on a shoe rack.
+        </p>
+      </div>
+
+      <!-- Task 06 -->
+      <div class="task-card" data-category="indoor">
+        <div class="task-card-header">
+          <span class="task-category-tag">Indoor Living</span>
+          <span class="task-number">06</span>
+        </div>
+
+        <h4 class="task-card-title">Packing a Bag</h4>
+
+        <p class="task-card-desc">
+          Organize books, a water bottle, charger, and
+          other daily-use items inside a bag.
+        </p>
+      </div>
+
+      <!-- Task 07 -->
+      <div class="task-card" data-category="indoor">
+        <div class="task-card-header">
+          <span class="task-category-tag">Indoor Living</span>
+          <span class="task-number">07</span>
+        </div>
+
+        <h4 class="task-card-title">Organizing Laundry</h4>
+
+        <p class="task-card-desc">
+          Sort clothes and place them into separate
+          piles or a laundry basket.
+        </p>
+      </div>
+
+
+      <!-- =============================================
+           CATEGORY 02: COOKING & KITCHEN
+           ============================================= -->
+
+      <!-- Task 08 -->
+      <div class="task-card" data-category="kitchen">
+        <div class="task-card-header">
+          <span class="task-category-tag">
+            Cooking &amp; Kitchen
+          </span>
+          <span class="task-number">08</span>
+        </div>
+
+        <h4 class="task-card-title">Making Indian Chai</h4>
+
+        <p class="task-card-desc">
+          Boil water, add tea, milk and sugar,
+          then strain and serve the chai.
+        </p>
+      </div>
+
+      <!-- Task 09 -->
+      <div class="task-card" data-category="kitchen">
+        <div class="task-card-header">
+          <span class="task-category-tag">
+            Cooking &amp; Kitchen
+          </span>
+          <span class="task-number">09</span>
+        </div>
+
+        <h4 class="task-card-title">Making Roti</h4>
+
+        <p class="task-card-desc">
+          Prepare dough, roll the roti, cook it
+          on a tawa, and serve.
+        </p>
+      </div>
+
+      <!-- Task 10 -->
+      <div class="task-card" data-category="kitchen">
+        <div class="task-card-header">
+          <span class="task-category-tag">
+            Cooking &amp; Kitchen
+          </span>
+          <span class="task-number">10</span>
+        </div>
+
+        <h4 class="task-card-title">Cooking Rice</h4>
+
+        <p class="task-card-desc">
+          Wash rice, add water, cook it, and transfer
+          the cooked rice to a serving bowl.
+        </p>
+      </div>
+
+      <!-- Task 11 -->
+      <div class="task-card" data-category="kitchen">
+        <div class="task-card-header">
+          <span class="task-category-tag">
+            Cooking &amp; Kitchen
+          </span>
+          <span class="task-number">11</span>
+        </div>
+
+        <h4 class="task-card-title">Cutting Vegetables</h4>
+
+        <p class="task-card-desc">
+          Wash and safely cut potatoes, onions, tomatoes,
+          carrots, or other vegetables.
+        </p>
+      </div>
+
+      <!-- Task 12 -->
+      <div class="task-card" data-category="kitchen">
+        <div class="task-card-header">
+          <span class="task-category-tag">
+            Cooking &amp; Kitchen
+          </span>
+          <span class="task-number">12</span>
+        </div>
+
+        <h4 class="task-card-title">Adding Indian Spices</h4>
+
+        <p class="task-card-desc">
+          Pick and add spices such as turmeric, cumin,
+          coriander, and chilli powder while cooking.
+        </p>
+      </div>
+
+      <!-- Task 13 -->
+      <div class="task-card" data-category="kitchen">
+        <div class="task-card-header">
+          <span class="task-category-tag">
+            Cooking &amp; Kitchen
+          </span>
+          <span class="task-number">13</span>
+        </div>
+
+        <h4 class="task-card-title">Washing Dishes</h4>
+
+        <p class="task-card-desc">
+          Collect dishes, apply soap, scrub,
+          rinse, and place them to dry.
+        </p>
+      </div>
+
+      <!-- Task 14 -->
+      <div class="task-card" data-category="kitchen">
+        <div class="task-card-header">
+          <span class="task-category-tag">
+            Cooking &amp; Kitchen
+          </span>
+          <span class="task-number">14</span>
+        </div>
+
+        <h4 class="task-card-title">
+          Cleaning the Kitchen Counter
+        </h4>
+
+        <p class="task-card-desc">
+          Remove items, wipe the counter, clean the
+          surface, and organize the items again.
+        </p>
+      </div>
+
+      <!-- Task 15 -->
+      <div class="task-card" data-category="kitchen">
+        <div class="task-card-header">
+          <span class="task-category-tag">
+            Cooking &amp; Kitchen
+          </span>
+          <span class="task-number">15</span>
+        </div>
+
+        <h4 class="task-card-title">Preparing Salad</h4>
+
+        <p class="task-card-desc">
+          Wash, cut, and arrange cucumber, tomato,
+          onion, lemon, and other ingredients.
+        </p>
+      </div>
+
+      <!-- Task 16 -->
+      <div class="task-card" data-category="kitchen">
+        <div class="task-card-header">
+          <span class="task-category-tag">
+            Cooking &amp; Kitchen
+          </span>
+          <span class="task-number">16</span>
+        </div>
+
+        <h4 class="task-card-title">Packing Food</h4>
+
+        <p class="task-card-desc">
+          Place prepared food into containers, close
+          the lids, and arrange the containers.
+        </p>
+      </div>
+
+
+      <!-- =============================================
+           CATEGORY 03: OUTDOOR & DAILY ACTIVITIES
+           ============================================= -->
+
+      <!-- Task 17 -->
+      <div class="task-card" data-category="outdoor">
+        <div class="task-card-header">
+          <span class="task-category-tag">
+            Outdoor &amp; Daily Activities
+          </span>
+          <span class="task-number">17</span>
+        </div>
+
+        <h4 class="task-card-title">Watering Plants</h4>
+
+        <p class="task-card-desc">
+          Fill a watering can or use a hose and
+          water plants around the home.
+        </p>
+      </div>
+
+      <!-- Task 18 -->
+      <div class="task-card" data-category="outdoor">
+        <div class="task-card-header">
+          <span class="task-category-tag">
+            Outdoor &amp; Daily Activities
+          </span>
+          <span class="task-number">18</span>
+        </div>
+
+        <h4 class="task-card-title">Sweeping the Courtyard</h4>
+
+        <p class="task-card-desc">
+          Sweep an outdoor courtyard, entrance,
+          balcony, or residential pathway.
+        </p>
+      </div>
+
+      <!-- Task 19 -->
+      <div class="task-card" data-category="outdoor">
+        <div class="task-card-header">
+          <span class="task-category-tag">
+            Outdoor &amp; Daily Activities
+          </span>
+          <span class="task-number">19</span>
+        </div>
+
+        <h4 class="task-card-title">
+          Cleaning a Two-Wheeler
+        </h4>
+
+        <p class="task-card-desc">
+          Wipe and clean a scooter or motorcycle
+          using a cloth and cleaning solution.
+        </p>
+      </div>
+
+      <!-- Task 20 -->
+      <div class="task-card" data-category="outdoor">
+        <div class="task-card-header">
+          <span class="task-category-tag">
+            Outdoor &amp; Daily Activities
+          </span>
+          <span class="task-number">20</span>
+        </div>
+
+        <h4 class="task-card-title">
+          Packing a Delivery Parcel
+        </h4>
+
+        <p class="task-card-desc">
+          Place an item in a box, add protective material,
+          seal it, and prepare it for delivery.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Show More / Show Less -->
+    <div class="tasks-more-wrap">
+
+      <button class="tasks-more-btn"
+              id="tasksMore"
+              type="button"
+              aria-controls="tasksGrid"
+              aria-expanded="false"
+              hidden>
+        Show More
+      </button>
+
+    </div>
+
+  </div>
+</section>
 
     <!-- ====================================================================
          SECTION: ABOUT (Requested 'About' Nav Item)
@@ -512,7 +986,7 @@
               Leading artificial intelligence labs and humanoid robot manufacturers require millions of hours of realistic first-person (egocentric) video data. When you wear a phone mounted to your forehead, the camera captures exactly what human eyes see and how human hands interact with real-world objects.
             </p>
             <p>
-              Plus AI bridges Indian creators and global AI research labs, offering verified payouts directly to your Indian bank account or UPI at <strong>₹350 per approved hour</strong>.
+              Plus AI bridges Indian creators and global AI research labs, offering verified payouts directly to your Indian bank account or UPI for each approved hour.
             </p>
             <ul class="about-perks-list">
               <li>
@@ -572,7 +1046,7 @@
               <span class="faq-toggle-icon">+</span>
             </button>
             <div class="faq-answer">
-              <p>You can use standard, inexpensive elastic phone head-strap mounts available on Amazon or Flipkart (costing ~₹250-₹350). When you sign up and pass our brief camera test, Plus AI can also reimburse the mount or send an official starter kit directly to your address!</p>
+              <p>You can use standard, inexpensive elastic phone head-strap mounts available on Amazon or Flipkart. Contact our team for setup guidance before recording.</p>
             </div>
           </div>
 
@@ -583,7 +1057,7 @@
               <span class="faq-toggle-icon">+</span>
             </button>
             <div class="faq-answer">
-              <p>Payments are calculated at ₹350 per verified recording hour. Payouts are processed weekly directly to your Indian bank account via IMPS/NEFT or to your preferred UPI ID (Google Pay, PhonePe, Paytm, BHIM).</p>
+              <p>Payments are calculated at verified recording hour. Payouts are processed weekly directly to your Indian bank account via IMPS/NEFT or to your preferred UPI ID (Google Pay, PhonePe, Paytm, BHIM).</p>
             </div>
           </div>
 
@@ -615,78 +1089,211 @@
     <!-- ====================================================================
          SECTION: CONTACT US (Requested 'Contact Us' Nav Item)
          ==================================================================== -->
-    <section class="contact-section" id="contact">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-title-wrap">
-            <span class="title-dash"></span>
-            <h2 class="section-title">Contact Us</h2>
-          </div>
-          <p class="section-subtitle">Have questions about head mounts, video guidelines, or payments? We're here to help.</p>
-        </div>
+   <!-- =========================================================
+     CONTACT SECTION
+     ========================================================= -->
 
-        <div class="contact-grid">
-          <div class="contact-info-cards">
-            <div class="contact-item-card">
-              <div class="contact-icon-bubble">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
-                </svg>
-              </div>
-              <div class="contact-item-details">
-                <h4>Email Support</h4>
-                <p>support@plusai.in (Response within 2 hours)</p>
-              </div>
-            </div>
+<section class="contact-section" id="contact">
+  <div class="container">
 
-            <div class="contact-item-card">
-              <div class="contact-icon-bubble">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
-                </svg>
-              </div>
-              <div class="contact-item-details">
-                <h4>WhatsApp Helpdesk</h4>
-                <p>+91 98765 43210 (Mon - Sat, 9 AM - 7 PM IST)</p>
-              </div>
-            </div>
-
-            <div class="contact-item-card">
-              <div class="contact-icon-bubble">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
-                </svg>
-              </div>
-              <div class="contact-item-details">
-                <h4>Operations Center</h4>
-                <p>Bengaluru &amp; Hyderabad AI Training Hubs, India</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Quick Inquiry Form -->
-          <div class="contact-form-card">
-            <h4>Send Us a Message</h4>
-            <form id="contactForm">
-              <div class="form-group">
-                <label for="contactName">Full Name</label>
-                <input type="text" id="contactName" class="form-control" placeholder="Enter your full name" autocomplete="name" required>
-              </div>
-              <div class="form-group">
-                <label for="contactEmail">Email or Phone Number</label>
-                <input type="text" id="contactEmail" class="form-control" placeholder="Enter email or WhatsApp phone" autocomplete="email" required>
-              </div>
-              <div class="form-group">
-                <label for="contactMessage">How can we help you?</label>
-                <textarea id="contactMessage" class="form-control" placeholder="Ask about phone mounts, recording tasks, or payment details..." rows="3" required></textarea>
-              </div>
-              <button type="submit" class="btn-form-submit">Submit Message</button>
-            </form>
-          </div>
-        </div>
+    <!-- Section Heading -->
+    <div class="section-header">
+      <div class="section-title-wrap">
+        <span class="title-dash"></span>
+        <h2 class="section-title">Contact Us</h2>
       </div>
-    </section>
-  </main>
+
+      <p class="section-subtitle">
+        Have questions about head mounts, video guidelines,
+        or payments? We're here to help.
+      </p>
+    </div>
+
+    <div class="contact-grid">
+
+      <!-- LEFT SIDE -->
+      <div class="contact-info-cards">
+
+        <!-- Email Support -->
+        <div class="contact-item-card">
+
+          <div class="contact-icon-bubble">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2
+              18c0 1.1.9 2 2 2h16c1.1 0 2-.9
+              2-2V6c0-1.1-.9-2-2-2zm0
+              4l-8 5-8-5V6l8 5 8-5v2z"/>
+            </svg>
+          </div>
+
+          <div class="contact-item-details">
+            <h4>Email Support</h4>
+
+            <p>
+              <a href="mailto:support@plusai.in">
+                support@plusai.in
+              </a>
+            </p>
+
+            <p class="contact-response-time">
+              Response within 2 hours
+            </p>
+          </div>
+
+        </div>
+
+        <!-- Operations Center -->
+        <div class="contact-item-card">
+
+          <div class="contact-icon-bubble">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0
+              5.25 7 13 7 13s7-7.75 7-13c0-3.87
+              -3.13-7-7-7zm0 9.5c-1.38
+              0-2.5-1.12-2.5-2.5s1.12-2.5
+              2.5-2.5 2.5 1.12 2.5 2.5-1.12
+              2.5-2.5 2.5z"/>
+            </svg>
+          </div>
+
+          <div class="contact-item-details">
+            <h4>Operations Center</h4>
+
+            <p>
+              2nd Floor, Obeya Tranquil, No. 1185,
+              5th Main Road, 7th Sector, HSR Layout,
+              Bengaluru, Karnataka 560102
+            </p>
+          </div>
+
+        </div>
+
+        <!-- Google Map -->
+        <div class="contact-map-card">
+
+          <div class="contact-map-header">
+
+            <div class="contact-map-heading">
+
+              <svg viewBox="0 0 24 24"
+                   fill="none"
+                   stroke="currentColor"
+                   stroke-width="1.8"
+                   stroke-linecap="round"
+                   stroke-linejoin="round"
+                   aria-hidden="true">
+
+                <path d="M20 10c0 5-8 11-8 11
+                         S4 15 4 10a8 8 0 1 1 16 0z"/>
+
+                <circle cx="12" cy="10" r="2.5"/>
+
+              </svg>
+
+              <h4>Find Us</h4>
+
+            </div>
+
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Obeya+Tranquil+1185+HSR+Layout+Bengaluru+560102"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-map-link">
+
+              Get Directions
+
+            </a>
+
+          </div>
+
+          <div class="contact-map-frame">
+
+            <iframe
+              src="https://maps.google.com/maps?q=Obeya%20Tranquil%201185%205th%20Main%20Road%207th%20Sector%20HSR%20Layout%20Bengaluru%20560102&t=&z=16&ie=UTF8&iwloc=&output=embed"
+              title="Plus AI Operations Center Location"
+              width="100%"
+              height="100%"
+              style="border:0;"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- RIGHT SIDE: CONTACT FORM -->
+
+      <div class="contact-form-card">
+
+        <h4>Send Us a Message</h4>
+
+        <form id="contactForm">
+
+          <div class="form-group">
+
+            <label for="contactName">Full Name</label>
+
+            <input
+              type="text"
+              id="contactName"
+              name="name"
+              class="form-control"
+              placeholder="Enter your full name"
+              autocomplete="name"
+              required>
+
+          </div>
+
+          <div class="form-group">
+
+            <label for="contactEmail">
+              Email or Phone Number
+            </label>
+
+            <input
+              type="text"
+              id="contactEmail"
+              name="contact"
+              class="form-control"
+              placeholder="Enter email or WhatsApp phone"
+              required>
+
+          </div>
+
+          <div class="form-group">
+
+            <label for="contactMessage">
+              How can we help you?
+            </label>
+
+            <textarea
+              id="contactMessage"
+              name="message"
+              class="form-control"
+              placeholder="Ask about phone mounts, recording tasks, or payment details..."
+              rows="3"
+              required></textarea>
+
+          </div>
+
+          <button type="submit" class="btn-form-submit">
+            Submit Message
+          </button>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+</main>
 
   <!-- ======================================================================
        FOOTER
@@ -712,7 +1319,7 @@
        ====================================================================== -->
   <aside class="mobile-sticky-action-bar" id="mobileStickyBar" aria-label="Quick Action">
     <div class="sticky-bar-info">
-      <span class="sticky-rate price-val">₹350/hr</span>
+      <span class="sticky-rate"><span class="price-val">₹350</span>/hr</span>
       <span class="sticky-sub">Weekly Payouts</span>
     </div>
     <button class="btn-sticky-cta btn-open-upload" type="button">
@@ -750,7 +1357,7 @@
     <div class="modal-card">
       <button class="btn-modal-close" aria-label="Close dialog">✕</button>
       <h3 class="modal-title" id="uploadTitle">Start Uploading Videos</h3>
-      <p class="modal-subtitle">Register your phone &amp; get approved to earn ₹350/Hour.</p>
+      <p class="modal-subtitle">Register your phone &amp; get approved to earn.</p>
       
       <form id="uploadForm">
         <div class="form-group">
@@ -758,8 +1365,8 @@
           <input type="text" id="regName" class="form-control" placeholder="Your full name" autocomplete="name" required>
         </div>
         <div class="form-group">
-          <label for="regPhone">WhatsApp Number</label>
-          <input type="tel" id="regPhone" class="form-control" placeholder="10-digit mobile number" inputmode="tel" autocomplete="tel" required>
+          <label for="regEmail">Email</label>
+          <input type="email" id="regEmail" name="email" class="form-control" placeholder="Enter your email address" autocomplete="email" required>
         </div>
         <div class="form-group">
           <label for="phoneModel">Your Smartphone Model</label>
@@ -768,16 +1375,16 @@
         <div class="form-group">
           <label for="headMount">Do you have a phone head mount?</label>
           <select id="headMount" class="form-control">
-            <option value="yes">Yes, I already have one</option>
-            <option value="need">No, send me head mount instructions/kit</option>
+            <option value="yes">Yes</option>
+            <option value="need">No</option>
           </select>
         </div>
-        <button type="submit" class="btn-form-submit" style="margin-top:16px;">Submit &amp; Start Earning ₹350/hr</button>
+        <button type="submit" class="btn-form-submit" style="margin-top:16px;">Submit &amp; Start Earning</button>
       </form>
     </div>
   </div>
 
   <!-- JavaScript -->
-  <script src="js/main.js"></script>
+  <script src="js/main.js" defer></script>
 </body>
 </html>
