@@ -253,12 +253,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const tasksMore = document.getElementById('tasksMore');
 
-  const initialTaskCount = 6;
+  function getInitialTaskCount() {
+    if (window.innerWidth <= 600) return 3;
+    if (window.innerWidth <= 991) return 4;
+    return 6;
+  }
 
   let activeTaskFilter = 'all';
   let tasksExpanded = false;
 
   function renderTasks() {
+    const initialTaskCount = getInitialTaskCount();
 
     // Filter matching task cards
     const matching = Array.from(taskCards).filter(card => {
@@ -344,32 +349,92 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Initial task rendering
   renderTasks();
-
-
-  // =====================================================
-  // SAMPLE VIDEOS
-  // PLAY ONLY ONE VIDEO AT A TIME
-  // =====================================================
-
-  const sampleVideos = document.querySelectorAll(
-    '.sample-video-card video'
-  );
-
-  sampleVideos.forEach(video => {
-
-    video.addEventListener('play', () => {
-
-      sampleVideos.forEach(other => {
-
-        if (other !== video) {
-          other.pause();
-        }
-
-      });
-
-    });
-
+  let previousTaskCount = getInitialTaskCount();
+  window.addEventListener('resize', () => {
+    const count = getInitialTaskCount();
+    if (count !== previousTaskCount) {
+      previousTaskCount = count;
+      renderTasks();
+    }
   });
+
+
+  // =====================================================
+  // SAMPLE VIDEOS - AUTOPLAY, HOVER, AUTO NEXT
+  // =====================================================
+  {
+    const section = document.getElementById('sample-videos');
+    const videos = Array.from(document.querySelectorAll('.sample-video-card video'));
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const hover = window.matchMedia('(hover: hover)');
+    let current = 0;
+    let visible = false;
+    let enabled = true;
+
+    function pauseAll(except) {
+      videos.forEach(video => { if (video !== except) video.pause(); });
+    }
+    function play(index) {
+      if (!videos.length || !visible || document.hidden || reducedMotion.matches || !enabled) return;
+      current = index % videos.length;
+      const video = videos[current];
+      pauseAll(video);
+      if (!video.paused) return;
+      video.muted = true;
+      if (video.ended) video.currentTime = 0;
+      video.play().catch(() => {});
+    }
+    videos.forEach((video, index) => {
+      const card = video.closest('.sample-video-card');
+      video.muted = true;
+      video.defaultMuted = true;
+      video.playsInline = true;
+      video.autoplay = false;
+      video.loop = false;
+      video.addEventListener('play', () => {
+        current = index;
+        pauseAll(video);
+        card?.classList.add('is-playing');
+      });
+      video.addEventListener('pause', () => card?.classList.remove('is-playing'));
+      video.addEventListener('ended', () => {
+        card?.classList.remove('is-playing');
+        play(index + 1);
+      });
+      card?.addEventListener('mouseenter', () => { if (hover.matches) play(index); });
+    });
+    function checkVisibility() {
+      if (!section) return;
+      const rect = section.getBoundingClientRect();
+      const next = rect.bottom > 0 && rect.top < window.innerHeight;
+      if (next === visible) return;
+      visible = next;
+      if (visible) play(current); else pauseAll();
+    }
+    if (section && videos.length) {
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(entries => {
+          visible = entries[0].isIntersecting;
+          if (visible) play(current); else pauseAll();
+        });
+        observer.observe(section);
+      } else {
+        window.addEventListener('scroll', checkVisibility, { passive: true });
+        window.addEventListener('resize', checkVisibility);
+        checkVisibility();
+      }
+    }
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) pauseAll(); else play(current);
+    });
+    const onMotionChange = () => { if (reducedMotion.matches) pauseAll(); else play(current); };
+    if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', onMotionChange);
+    else if (reducedMotion.addListener) reducedMotion.addListener(onMotionChange);
+    window.setSampleAutoplay = value => {
+      enabled = Boolean(value);
+      if (enabled) play(current); else pauseAll();
+    };
+  }
 
 
   // =====================================================
@@ -544,23 +609,95 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   // =====================================================
-  // CONTACT FORM
+  // CONTACT FORM - GOOGLE SHEETS + EMAIL CONFIRMATION
   // =====================================================
 
   const contactForm = document.getElementById('contactForm');
+  const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxGDXNSawwJfbunXoW5WoB4RRa3ObR8k9bweumhjzPe9U5C8X4GfPr-nA8RX8hA80F8/exec';
 
   if (contactForm) {
+    const button = document.getElementById('contactSubmitBtn') ||
+      contactForm.querySelector('button[type="submit"]');
+    let status = document.getElementById('contactFormStatus');
+    if (!status) {
+      status = document.createElement('div');
+      status.id = 'contactFormStatus';
+      status.setAttribute('role', 'status');
+      status.setAttribute('aria-live', 'polite');
+      contactForm.appendChild(status);
+    }
+    let isSubmitting = false;
 
-    contactForm.addEventListener('submit', (e) => {
+    function showContactStatus(type, message) {
+      status.className = `contact-form-status ${type}`;
+      status.hidden = false;
+      status.textContent = message;
+    }
 
-      e.preventDefault();
+    contactForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (isSubmitting || !contactForm.reportValidity()) return;
 
-      alert(
-        'Contact form is not connected yet. Your message has not been sent.'
+      const fields = new FormData(contactForm);
+      const data = Object.fromEntries(
+        ['name', 'email', 'phone', 'message', 'website'].map(key =>
+          [key, String(fields.get(key) || '').trim()])
       );
 
-    });
+      if (data.website) {
+        showContactStatus('error', 'Invalid submission.');
+        return;
+      }
+      if (!data.name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email) ||
+          !/^[6-9]\d{9}$/.test(data.phone) || !data.message ||
+          data.name.length > 100 || data.email.length > 254 || data.message.length > 2000) {
+        showContactStatus('error', 'Please enter a valid name, email, 10-digit mobile number and message.');
+        return;
+      }
 
+      isSubmitting = true;
+      const originalButtonText = button?.textContent || 'Submit Message';
+      if (button) {
+        button.disabled = true;
+        button.classList.add('is-loading');
+        button.innerHTML = '<span class="contact-loader" aria-hidden="true"></span><span>Sending Message...</span>';
+      }
+      showContactStatus('loading', 'Please wait while we submit your inquiry.');
+
+      try {
+        const response = await fetch(GOOGLE_SCRIPT_URL, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(data)
+        });
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        const result = await response.json();
+        if (result.success === true) {
+          contactForm.reset();
+          const popup = document.getElementById('contactSuccessPopup');
+          if (popup) {
+            status.hidden = true;
+            status.textContent = '';
+            showContactSuccessPopup();
+          } else {
+            showContactStatus('success', 'Thank you! Your message has been received.');
+          }
+        } else {
+          showContactStatus('error', result.message || 'Unable to submit your message.');
+        }
+      } catch (error) {
+        console.error('Contact submission error:', error);
+        showContactStatus('error', 'We could not confirm your submission. Your message may already have been received. Please check your email before trying again.');
+      } finally {
+        isSubmitting = false;
+        if (button) {
+          button.disabled = false;
+          button.classList.remove('is-loading');
+          button.textContent = originalButtonText;
+        }
+      }
+    });
   }
 
 
@@ -603,3 +740,44 @@ window.setPlusAiRate = function(newRate) {
   console.log(`Plus AI rate updated to: ${newRate}`);
 
 };
+
+// =====================================================
+// CONTACT SUCCESS POPUP
+// =====================================================
+
+let contactPopupTimer;
+
+function showContactSuccessPopup() {
+
+  const popup = document.getElementById(
+    'contactSuccessPopup'
+  );
+
+  if (!popup) return;
+
+  clearTimeout(contactPopupTimer);
+
+  // Show popup
+  popup.hidden = false;
+
+  // Automatically close after 3 seconds
+  contactPopupTimer = setTimeout(() => {
+
+    popup.hidden = true;
+
+  }, 3000);
+
+  // Close when clicking outside
+  popup.onclick = (e) => {
+
+    if (e.target === popup) {
+
+      clearTimeout(contactPopupTimer);
+
+      popup.hidden = true;
+
+    }
+
+  };
+
+}

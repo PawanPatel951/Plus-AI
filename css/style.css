@@ -2958,3 +2958,282 @@ textarea.form-control {
   }
 
 }
+
+
+/* ======================================================
+   CONTACT FORM - SUBMISSION & STATUS STYLES
+   ====================================================== */
+
+.contact-form-card {
+  position: relative;
+}
+
+/* Submit Button */
+
+.contact-form-card .btn-form-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  transition: background 0.25s ease,
+              box-shadow 0.25s ease;
+}
+
+/* Disabled State */
+
+.contact-form-card .btn-form-submit:disabled {
+  opacity: 0.8;
+  cursor: wait;
+  transform: none;
+}
+
+/* Loading Spinner */
+
+.contact-loader {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: contactSpin 0.8s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes contactSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Form Status */
+
+.contact-form-status {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.contact-form-status[hidden] {
+  display: none !important;
+}
+
+/* Success Message */
+
+.contact-form-status.success {
+  color: #016b41;
+  background: #ebfbf4;
+  border: 1px solid #b8eed3;
+}
+
+/* Error Message */
+
+.contact-form-status.error {
+  color: #b91c1c;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+}
+
+/* Loading Message */
+
+.contact-form-status.loading {
+  color: #475569;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+/* Anti-spam Field */
+
+.contact-honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+
+  .contact-form-status {
+    padding: 12px;
+    font-size: 0.8rem;
+  }
+
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .contact-loader {
+    animation: none;
+  }
+
+}
+
+/* =====================================================
+   CONTACT SUCCESS POPUP
+   ===================================================== */
+
+.contact-success-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  animation: successFadeIn 0.25s ease;
+}
+
+.contact-success-overlay[hidden] {
+  display: none !important;
+}
+
+/* Popup Card */
+
+.contact-success-card {
+  width: 100%;
+  max-width: 340px;
+  padding: 32px 24px;
+  background: #ffffff;
+  border-radius: 14px;
+  text-align: center;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+  animation: successPopupIn 0.35s
+             cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Success Icon */
+
+.contact-success-icon {
+  width: 70px;
+  height: 70px;
+  margin: 0 auto 18px;
+}
+
+.contact-success-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.success-outer-circle {
+  fill: #ebfbf4;
+  stroke: #028853;
+  stroke-width: 2;
+}
+
+.success-inner-circle {
+  fill: #028853;
+}
+
+.success-check {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 50;
+  stroke-dashoffset: 50;
+  animation: successCheckDraw 0.45s ease 0.2s forwards;
+}
+
+/* Heading */
+
+.contact-success-card h3 {
+  margin: 0 0 10px;
+  color: #0f1f17;
+  font-family: var(--font-heading);
+  font-size: 1.18rem;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+/* Description */
+
+.contact-success-card p {
+  margin: 0;
+  color: #64748b;
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+/* Animations */
+
+@keyframes successFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes successPopupIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes successCheckDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 480px) {
+
+  .contact-success-card {
+    max-width: 300px;
+    padding: 28px 20px;
+  }
+
+  .contact-success-icon {
+    width: 60px;
+    height: 60px;
+  }
+
+  .contact-success-card h3 {
+    font-size: 1.05rem;
+  }
+
+  .contact-success-card p {
+    font-size: 0.8rem;
+  }
+
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .contact-success-overlay,
+  .contact-success-card,
+  .success-check {
+    animation: none;
+  }
+
+  .success-check {
+    stroke-dashoffset: 0;
+  }
+
+}
