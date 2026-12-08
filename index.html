@@ -15,10 +15,15 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" media="print" id="paWebFonts">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&amp;family=Inter:wght@400;500;600;700;800&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"></noscript>
   
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=20261209-regnotice2">
+
+
+
+<script>try{if(localStorage.getItem('plus_ai_session'))document.documentElement.classList.add('pa-session-restoring')}catch(e){}</script>
 </head>
 <body>
 
@@ -55,7 +60,64 @@
 
       <!-- Right Nav Controls (Login + Hamburger on Mobile) -->
       <div class="nav-actions">
-        <button class="btn-login-outline btn-open-login" type="button">Login</button>
+        <!-- LOGIN & USER PROFILE -->
+
+<div class="nav-account">
+
+  <button class="btn-login-outline btn-open-login"
+          id="navLoginBtn"
+          type="button">
+    Login
+  </button>
+
+  <div class="nav-user-profile"
+       id="navUserProfile"
+       hidden>
+
+    <button class="user-profile-btn"
+            id="userProfileBtn"
+            aria-expanded="false"
+            aria-controls="userDropdown"
+            type="button">
+
+      <span class="user-avatar" id="userAvatar"></span>
+
+      <span id="navUserName"></span>
+
+      <svg viewBox="0 0 24 24"
+           fill="none"
+           stroke="currentColor"
+           stroke-width="2">
+        <path d="m6 9 6 6 6-6"/>
+      </svg>
+
+    </button>
+
+    <div class="user-dropdown"
+         id="userDropdown"
+         hidden>
+
+      <div class="user-dropdown-info">
+
+        <strong id="dropdownUserName"></strong>
+
+        <span id="dropdownUserEmail"></span>
+
+      </div>
+
+      <button type="button"
+              id="logoutBtn"
+              class="user-logout-btn">
+
+        Logout
+
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
         <button class="btn-hamburger" id="btnHamburger" aria-label="Open Navigation Menu" aria-expanded="false" aria-controls="mobileDrawer" type="button">
           <span class="hamburger-box">
             <span class="hamburger-inner"></span>
@@ -96,10 +158,6 @@
       <li><a href="#contact">Contact Us <span class="nav-arrow">›</span></a></li>
     </ul>
 
-    <div class="drawer-footer">
-      <button class="btn-login-outline btn-open-login" style="width:100%; text-align:center;">Login to Account</button>
-      <button class="btn-primary-green btn-open-upload" style="width:100%; margin-bottom:0;">Start Uploading Videos →</button>
-    </div>
   </aside>
 
   <main>
@@ -190,7 +248,7 @@
 
           <div class="hero-image-box">
             <!-- Full HD Woman Cutout -->
-            <img src="images/hero_woman_cutout.png" alt="Indian creator wearing phone head mount for video data collection" class="hero-person-img" loading="eager" width="480" height="640">
+            <img src="images/hero_woman_cutout.png" alt="Indian creator wearing phone head mount for video data collection" class="hero-person-img" loading="eager" fetchpriority="high" decoding="async" width="480" height="640">
 
             <!-- Handwritten playful note (Pure HTML/CSS - font-family: Caveat) -->
             <div class="hero-handwritten-note">
@@ -531,14 +589,16 @@
               <p class="cta-banner-desc">Join Plus AI today and turn your videos into real income!</p>
             </div>
           </div>
+<button class="btn-cta-white btn-open-upload" type="button">
 
-          <button class="btn-cta-white btn-open-upload" type="button">
-            <span>Start Uploading Videos</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </button>
+  <span>Start Uploading Videos</span>
+
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <line x1="5" y1="12" x2="19" y2="12"></line>
+    <polyline points="12 5 19 12 12 19"></polyline>
+  </svg>
+
+</button>
         </div>
       </div>
     </section>
@@ -1349,75 +1409,210 @@
   </footer>
 
   <!-- ======================================================================
-       STICKY MOBILE QUICK ACTION BAR (Boosts mobile conversions)
-       ====================================================================== -->
-  <aside class="mobile-sticky-action-bar" id="mobileStickyBar" aria-label="Quick Action">
-    <div class="sticky-bar-info">
-      <span class="sticky-rate"><span class="price-val">₹350</span>/hr</span>
-      <span class="sticky-sub">Weekly Payouts</span>
-    </div>
-    <button class="btn-sticky-cta btn-open-upload" type="button">
-      Start Earning →
-    </button>
-  </aside>
-
-  <!-- ======================================================================
        MODAL: LOGIN
        ====================================================================== -->
-  <div class="modal-overlay" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
-    <div class="modal-card">
-      <button class="btn-modal-close" aria-label="Close dialog">✕</button>
-      <h3 class="modal-title" id="loginTitle">Welcome to Plus AI</h3>
-      <p class="modal-subtitle">Log in to view your video tasks and check earnings.</p>
-      
-      <form id="loginForm">
-        <div class="form-group">
-          <label for="loginPhone">Phone Number / Email</label>
-          <input type="text" id="loginPhone" class="form-control" placeholder="Enter your 10-digit mobile number" inputmode="tel" autocomplete="username" required>
-        </div>
-        <div class="form-group">
-          <label for="loginOtp">Verification Code (OTP)</label>
-          <input type="password" id="loginOtp" class="form-control" placeholder="Enter OTP or Password" autocomplete="current-password" required>
-        </div>
-        <button type="submit" class="btn-form-submit" style="margin-top:16px;">Sign In to Plus AI</button>
-      </form>
+ <!-- =====================================================
+     LOGIN MODAL - EMAIL & OTP
+     ===================================================== -->
+<!-- ==========================================
+     PLUS AI - EMAIL OTP LOGIN MODAL
+     ========================================== -->
+<!-- ==================================================
+     PREMIUM LOGIN MODAL
+     ================================================== -->
+
+<div class="modal-overlay"
+     id="loginModal"
+     role="dialog"
+     aria-modal="true"
+     aria-hidden="true"
+     aria-labelledby="loginTitle">
+
+  <div class="modal-card login-modal-card">
+
+    <button type="button"
+            class="btn-modal-close"
+            aria-label="Close dialog">✕</button>
+
+    <div class="login-brand">PLUS AI</div>
+
+    <div class="login-icon">
+      <svg viewBox="0 0 24 24"
+           fill="none"
+           stroke="currentColor"
+           stroke-width="1.7">
+        <rect x="5" y="10" width="14" height="11" rx="3"/>
+        <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+        <circle cx="12" cy="15" r="1"/>
+        <path d="M12 16v2"/>
+      </svg>
     </div>
+
+    <h3 class="modal-title" id="loginTitle">
+      Welcome to Plus AI
+    </h3>
+
+    <p class="modal-subtitle">
+      Your creator journey starts here.
+      Sign in securely to continue.
+    </p>
+
+    <form id="loginForm">
+
+      <div class="form-group" id="loginNameGroup">
+
+        <label for="loginName">Full Name</label>
+
+        <div class="premium-input">
+
+          <svg viewBox="0 0 24 24"
+               fill="none"
+               stroke="currentColor"
+               stroke-width="1.7">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 21v-2a8 8 0 0 1 16 0v2"/>
+          </svg>
+
+          <input type="text"
+                 id="loginName"
+                 name="name"
+                 class="form-control"
+                 placeholder="Enter your full name"
+                 autocomplete="name"
+                 maxlength="100"
+                 required>
+
+        </div>
+
+      </div>
+
+      <div class="form-group">
+
+        <label for="loginEmail">Email Address</label>
+
+        <div class="premium-input">
+
+          <svg viewBox="0 0 24 24"
+               fill="none"
+               stroke="currentColor"
+               stroke-width="1.7">
+            <rect x="3" y="5" width="18" height="14" rx="3"/>
+            <path d="m3 7 9 6 9-6"/>
+          </svg>
+
+          <input type="email"
+                 id="loginEmail"
+                 name="email"
+                 class="form-control"
+                 placeholder="Enter your email address"
+                 autocomplete="email"
+                 maxlength="254"
+                 required>
+
+        </div>
+
+      </div>
+
+      <button type="button"
+              id="sendOtpBtn"
+              class="btn-form-submit">
+
+        Send Verification Code →
+
+      </button>
+
+      <!-- OTP SECTION -->
+
+      <div id="loginOtpSection" hidden>
+
+        <div class="otp-information">
+          Enter the 6-digit verification code sent
+          to your registered email address.
+        </div>
+
+        <div class="form-group">
+
+          <label for="loginOtp">
+            Verification Code
+          </label>
+
+          <input type="text"
+                 id="loginOtp"
+                 name="otp"
+                 class="form-control otp-input"
+                 placeholder="000000"
+                 inputmode="numeric"
+                 autocomplete="one-time-code"
+                 maxlength="6"
+                 pattern="[0-9]{6}">
+
+        </div>
+
+        <button type="submit"
+                id="verifyOtpBtn"
+                class="btn-form-submit">
+
+          Verify &amp; Sign In →
+
+        </button>
+
+        <button type="button"
+                id="resendOtpBtn"
+                class="resend-otp-btn"
+                disabled>
+
+          Resend Verification Code
+
+        </button>
+
+      </div>
+
+      <div id="loginStatus"
+           class="login-status"
+           role="status"
+           aria-live="polite"
+           hidden>
+      </div>
+
+      <div class="premium-security-footer">
+        <span>🔒</span>
+        Secure passwordless authentication
+      </div>
+
+    </form>
+
   </div>
 
-  <!-- ======================================================================
-       MODAL: UPLOAD / START RECORDING
-       ====================================================================== -->
-  <div class="modal-overlay" id="uploadModal" role="dialog" aria-modal="true" aria-labelledby="uploadTitle">
-    <div class="modal-card">
-      <button class="btn-modal-close" aria-label="Close dialog">✕</button>
-      <h3 class="modal-title" id="uploadTitle">Start Uploading Videos</h3>
-      <p class="modal-subtitle">Register your phone &amp; get approved to earn.</p>
-      
-      <form id="uploadForm">
-        <div class="form-group">
-          <label for="regName">Full Name</label>
-          <input type="text" id="regName" class="form-control" placeholder="Your full name" autocomplete="name" required>
-        </div>
-        <div class="form-group">
-          <label for="regEmail">Email</label>
-          <input type="email" id="regEmail" name="email" class="form-control" placeholder="Enter your email address" autocomplete="email" required>
-        </div>
-        <div class="form-group">
-          <label for="phoneModel">Your Smartphone Model</label>
-          <input type="text" id="phoneModel" class="form-control" placeholder="e.g. Samsung M34, Redmi Note 12, iPhone" required>
-        </div>
-        <div class="form-group">
-          <label for="headMount">Do you have a phone head mount?</label>
-          <select id="headMount" class="form-control">
-            <option value="yes">Yes</option>
-            <option value="need">No</option>
-          </select>
-        </div>
-        <button type="submit" class="btn-form-submit" style="margin-top:16px;">Submit &amp; Start Earning</button>
-      </form>
-    </div>
+</div>
+
+
+<!-- ==================================================
+     PREMIUM REGISTRATION & PAYMENT MODAL
+     ================================================== -->
+
+<div class="modal-overlay" id="uploadModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="uploadTitle">
+  <div class="modal-card pa-registration-card">
+    <header class="pa-header"><div class="pa-brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 5Q4 3 4 9V31Q4 37 10 34L34 21Q38 19 33 16Z" fill="#028853"/><path d="M13 12V28L27 20Z" fill="white"/></svg><strong>PLUS AI</strong></div><div class="pa-header-right"><span class="pa-secure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m8 12 3 3 5-6"/></svg> Secure Registration &amp; Payment</span><button type="button" class="btn-modal-close pa-close" aria-label="Close dialog">×</button></div></header>
+    <form id="uploadForm"><div class="pa-layout">
+      <section class="pa-details"><span class="pa-category">Creator Registration</span><h2 id="uploadTitle">Start Uploading <em>Videos</em></h2><p class="pa-desc">Complete your registration and make the payment to get started with Plus AI.</p>
+      <div class="pa-steps" aria-label="Registration progress"><div class="pa-step current"><b>1</b><small>Registration Details</small></div><i></i><div class="pa-step"><b>2</b><small>Payment</small></div><i></i><div class="pa-step"><b>3</b><small>Get Started</small></div></div>
+      <div class="pa-section-heading"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg> <h3>Your Details</h3></div><div class="pa-fields"><div class="pa-field"><label for="regName">Full Name</label><div class="pa-input"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg><input id="regName" name="name" type="text" autocomplete="name" readonly required><span class="pa-verified" aria-hidden="true">✓</span></div></div><div class="pa-field"><label for="regEmail">Email Address</label><div class="pa-input"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><input id="regEmail" name="email" type="email" autocomplete="email" readonly required><span class="pa-verified" aria-hidden="true">✓</span></div></div><div class="pa-field"><label for="regPhone">Mobile Number *</label><div class="pa-phone"><span>🇮🇳 +91</span><input id="regPhone" name="phone" type="tel" placeholder="Enter 10-digit mobile number" autocomplete="tel-national" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" required></div></div><div class="pa-field"><label for="phoneModel">Your Smartphone Model *</label><div class="pa-input"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg><input id="phoneModel" name="phoneModel" type="text" placeholder="e.g. Samsung M34, iPhone 15" maxlength="100" required></div></div><div class="pa-field"><label for="headMount">Do you have a phone head mount? *</label><div class="pa-input"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 14v-3a9 9 0 0 1 18 0v3"/><rect x="3" y="12" width="4" height="8" rx="2"/><rect x="17" y="12" width="4" height="8" rx="2"/></svg><select id="headMount" name="headMount" required><option value="">Select an option</option><option value="yes">Yes, I have a head mount</option><option value="need">No, I need a head mount</option></select></div></div></div>
+      <div class="pa-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7v1"/></svg><p><strong>Note:</strong> Registration is subject to approval. Payment does not guarantee work or earnings.</p></div></section>
+      <section class="pa-payment"><div class="pa-payment-header"><span class="pa-shield"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m8 12 3 3 5-6"/></svg></span><div><h3>Registration Payment</h3><p>Pay securely to complete your registration.</p></div></div>
+      <div class="pa-payment-body"><div class="pa-amount"><div><strong>Registration Fee</strong><small>One-time payment</small></div><strong id="registrationAmount" aria-live="polite">Loading...</strong></div>
+      <h4>Payment Methods</h4><p class="pa-method-description">Choose an available method at Razorpay checkout.</p><ul class="pa-methods"><li class="pa-method pa-upi"><span class="pa-method-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h4v4h-7z"/></svg></span><span class="pa-method-copy"><strong>UPI</strong><small>Google Pay, PhonePe, Paytm &amp; more</small></span><span class="pa-method-brands">UPI</span></li><li class="pa-method"><span class="pa-method-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h5"/></svg></span><span class="pa-method-copy"><strong>Debit / Credit Card</strong><small>Visa, Mastercard, RuPay</small></span><span class="pa-method-brands"><b class="pa-visa">VISA</b><i class="pa-mc"></i><b>RuPay</b></span></li><li class="pa-method"><span class="pa-method-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 9l9-6 9 6H3zM5 11v7M10 11v7M14 11v7M19 11v7M3 21h18"/></svg></span><span class="pa-method-copy"><strong>Net Banking</strong><small>Supported Indian banks</small></span><span class="pa-method-brands"><b class="pa-sbi">SBI</b><b>HDFC</b><b>ICICI</b></span></li><li class="pa-method"><span class="pa-method-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M21 10h-6a3 3 0 0 0 0 6h6"/></svg></span><span class="pa-method-copy"><strong>Wallets</strong><small>Available digital wallets</small></span><span class="pa-method-brands"><b class="pa-paytm">Paytm</b></span></li></ul>
+      <div class="pa-qr"><div class="pa-qr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h4v4h-7z"/></svg><small>QR at checkout</small></div><div><h4>Pay via UPI QR</h4><p>Scan the actual payment QR in Razorpay checkout, when available.</p><div class="pa-apps"><span><b class="pa-google">G</b>GPay</span><span><b class="pa-phonepe">पे</b>PhonePe</span><span><b class="pa-paytm">Paytm</b>Paytm</span><span><b class="pa-bhim">➤</b>BHIM</span></div></div></div>
+      <p class="pa-availability">Payment options depend on your device and merchant account.</p>
+      <div id="registrationStatus" class="login-status" role="status" aria-live="polite" hidden></div><button type="button" id="retryPaymentAmount" class="pa-retry" hidden>Retry loading payment details</button>
+      <div class="pa-pay-actions"><button type="submit" id="registrationPayBtn" class="btn-form-submit pa-pay-btn" disabled>Continue to Secure Payment →</button><div class="pa-razorpay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m8 12 3 3 5-6"/></svg> Secure payment by <strong>Razorpay</strong></div></div>
+      <div class="pa-trust"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m8 12 3 3 5-6"/></svg> Secure checkout</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h5"/></svg> Easy payment</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7v1"/></svg> Verified receipt</span></div></div></section>
+    </div></form>
   </div>
-<!-- CONTACT FORM SUCCESS POPUP -->
+</div>
+
+<!-- ==================================================
+     CONTACT SUCCESS POPUP
+     ================================================== -->
 
 <div class="contact-success-overlay"
      id="contactSuccessPopup"
@@ -1427,25 +1622,20 @@
 
   <div class="contact-success-card">
 
+    <div class="payment-brand">PLUS AI</div>
+
     <div class="contact-success-icon">
 
       <svg viewBox="0 0 64 64" aria-hidden="true">
 
-        <circle
-          class="success-outer-circle"
-          cx="32"
-          cy="32"
-          r="29"/>
+        <circle class="success-outer-circle"
+                cx="32" cy="32" r="29"/>
 
-        <circle
-          class="success-inner-circle"
-          cx="32"
-          cy="32"
-          r="23"/>
+        <circle class="success-inner-circle"
+                cx="32" cy="32" r="23"/>
 
-        <path
-          class="success-check"
-          d="M20 32 L28 40 L44 23"/>
+        <path class="success-check"
+              d="M20 32 L28 40 L44 23"/>
 
       </svg>
 
@@ -1458,10 +1648,127 @@
       We've received your message and will be in touch soon.
     </p>
 
+    <div class="success-bottom-note">
+      Thank you for connecting with us.
+    </div>
+
   </div>
 
 </div>
+
+
+<!-- ==================================================
+     PREMIUM PAYMENT SUCCESS POPUP
+     ================================================== -->
+
+<div class="payment-success-overlay"
+     id="paymentSuccessPopup"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="paymentSuccessTitle"
+     hidden>
+
+  <div class="payment-success-card">
+
+    <div class="payment-brand">PLUS AI</div>
+
+    <div class="payment-success-icon">
+
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+
+        <circle class="payment-circle-outer"
+                cx="32" cy="32" r="30"/>
+
+        <circle class="payment-circle-inner"
+                cx="32" cy="32" r="23"/>
+
+        <path class="payment-check"
+              d="M20 32 L28 40 L44 23"/>
+
+      </svg>
+
+    </div>
+
+    <h2 id="paymentSuccessTitle">
+      Payment Successful!
+    </h2>
+
+    <p>
+      Your payment has been verified and
+      your registration has been received.
+    </p>
+
+    <div class="paid-amount-box">
+
+      <span>TOTAL AMOUNT PAID</span>
+
+      <strong id="paidAmount"></strong>
+
+      <small>✓ Payment Verified</small>
+
+    </div>
+
+    <div class="payment-receipt-details">
+
+      <div>
+        <span>Registration ID</span>
+        <strong id="paidRegistrationId"></strong>
+      </div>
+
+      <div>
+        <span>Payment ID</span>
+        <strong id="paidPaymentId"></strong>
+      </div>
+
+      <div>
+        <span>Payment Status</span>
+        <strong class="payment-verified-text">
+          Verified &amp; Paid
+        </strong>
+      </div>
+
+      <div>
+        <span>Registration Status</span>
+        <strong>Pending Approval</strong>
+      </div>
+
+      <div>
+        <span>Payment Gateway</span>
+        <strong>Razorpay</strong>
+      </div>
+
+    </div>
+
+    <p id="paymentReceiptMessage"
+       class="payment-receipt-message">
+    </p>
+
+    <button type="button"
+            class="btn-form-submit"
+            id="closePaymentPopup">
+
+      Continue to Website →
+
+    </button>
+
+    <div class="premium-security-footer">
+      🔒 Secure payment powered by Razorpay
+    </div>
+
+  </div>
+
+</div>
+
   <!-- JavaScript -->
-  <script src="js/main.js" defer></script>
+  <script src="js/main.js?v=20261209-regnotice2" defer></script>
+<div id="creatorModal" class="modal-overlay creator-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="creatorTitle">
+<div class="modal-card creator-card"><header class="creator-head"><div><small>PLUS AI / CREATOR</small><h2 id="creatorTitle">Upload Video</h2></div><button type="button" class="btn-modal-close" aria-label="Close">×</button></header>
+<nav id="creatorTabs" class="creator-tabs" aria-label="Video options" hidden><button type="button" data-creator="upload">Upload Video</button><button type="button" data-creator="record">Record Video</button><button type="button" data-creator="history">My Videos</button></nav>
+<p id="creatorStatus" role="status" aria-live="polite"></p><section id="creatorRegistrationNotice" hidden><div class="creator-lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v3"/></svg></div><p>Complete your registration and payment to unlock video uploads and camera recording. Account approval is required before submitting videos.</p><ol><li>Complete your registration</li><li>Make your registration payment</li><li>Wait for account approval</li><li>Start recording and uploading videos</li></ol><button type="button" id="creatorRegister">Complete Registration →</button><button type="button" id="creatorRetry" hidden>Check registration again</button><button type="button" id="creatorLater">Maybe Later</button></section>
+<div id="creatorWork" hidden><label for="creatorTask">Select task</label><select id="creatorTask"><option value="">Choose a task</option><option>Making the Bed</option><option>Folding Clothes</option><option>Sweeping the Floor</option><option>Mopping the Floor</option><option>Organizing Footwear</option><option>Packing a Bag</option><option>Organizing Laundry</option><option>Making Indian Chai</option><option>Making Roti</option><option>Cooking Rice</option><option>Cutting Vegetables</option><option>Adding Indian Spices</option><option>Washing Dishes</option><option>Cleaning the Kitchen Counter</option><option>Preparing Salad</option><option>Packing Food</option><option>Watering Plants</option><option>Sweeping the Courtyard</option><option>Cleaning a Two-Wheeler</option><option>Packing a Delivery Parcel</option></select>
+<div id="creatorFileArea"><label class="creator-drop" for="creatorFile"><strong>Choose video</strong><span>MP4 or WebM · Maximum 10 MB</span></label><input id="creatorFile" type="file" accept="video/mp4,video/webm"></div>
+<div id="creatorCameraArea" hidden><div class="creator-controls"><button type="button" id="creatorCamera">Enable camera</button><button type="button" id="creatorSwitch">Switch camera</button><button type="button" id="creatorStart" disabled>Start recording</button><button type="button" id="creatorStop" disabled>Stop</button></div><p id="creatorTimer">00:00</p></div>
+<video id="creatorPreview" playsinline controls hidden></video><p id="creatorFileInfo"></p><label class="creator-consent"><input id="creatorConsent" type="checkbox"> I have permission to submit this video and agree to its use for AI training. I have not included private or sensitive information.</label><progress id="creatorProgress" max="100" value="0" hidden></progress><button type="button" id="creatorSubmit" class="creator-primary" disabled>Submit video</button></div>
+<div id="creatorHistory" hidden><button type="button" id="creatorRefresh">Refresh videos</button><div id="creatorList"></div></div></div></div>
 </body>
 </html>
