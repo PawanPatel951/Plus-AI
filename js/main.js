@@ -1673,7 +1673,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function resetPayLabel() {
     if (!registrationPayBtn) return;
     const amount = registrationAmount?.textContent.trim() || '';
-    registrationPayBtn.textContent = paymentAmountReady && /^₹\s*[\d,]+(?:\.\d{1,2})?$/.test(amount) ? `Pay ${amount} Securely →` : 'Continue to Secure Payment →';
+    registrationPayBtn.textContent = 'Pay & Complete Registration →';
   }
   async function loadRegistrationAmount() {
     setHidden('retryPaymentAmount', true);
@@ -1758,6 +1758,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       }
 
+      if (Number(result.amount) !== 250) throw new Error('The payment fee is not configured correctly. Please contact support.');
       paymentAmountReady = true;
 
       setText(
@@ -2013,6 +2014,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
         }
 
+        if (Number(result.amount) !== Number(registrationAmount?.textContent.replace(/[^0-9.]/g, ''))) {
+          throw new Error('The saved payment amount differs from the current fee. Contact support before paying.');
+        }
+
         // Validate Razorpay payment URL
 
         const paymentUrl = new URL(
@@ -2150,6 +2155,9 @@ document.addEventListener('DOMContentLoaded', () => {
     ) return;
 
     clearTimeout(paymentRetryTimer);
+    creatorInvalidateHistory();
+    closeModal(creatorModal);
+    window.scrollTo({top: 0, behavior: 'instant'});
 
     pendingUpload = false;
 
@@ -2202,13 +2210,16 @@ document.addEventListener('DOMContentLoaded', () => {
         'paymentReceiptMessage',
 
         result.customerEmailSent === true
-
           ? '✓ Your payment receipt has been sent to your email.'
-
-          : 'Your payment is confirmed. Receipt email is pending.'
+          : 'Your payment is confirmed. Receipt email is pending; please do not pay again.'
 
       );
 
+      const approved = String(result.approvalStatus || '').trim().toLowerCase() === 'approved';
+      setText('paidApprovalStatus', approved ? 'Approved' : (result.approvalStatus || 'Pending Approval'));
+      setText('paidNextSteps', approved
+        ? 'Your account is approved. On the home page, click Start Uploading Videos to record a new video or upload from your device.'
+        : 'Your registration has been submitted. Once approved, click Start Uploading Videos on the home page to record or upload your videos.');
       paymentSuccessPopup.hidden = false;
 
       syncModalState();
@@ -2252,13 +2263,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
   }
 
-  $('closePaymentPopup')?.addEventListener(
-
-    'click',
-
-    closePaymentSuccessPopup
-
-  );
+  function returnHomeAfterPayment() {
+    closePaymentSuccessPopup();
+    closeDrawer();
+    cleanPaymentCallbackUrl();
+    window.scrollTo({top: 0, behavior: 'smooth'});
+    document.querySelector('#home .btn-open-upload')?.focus({preventScroll:true});
+  }
+  $('closePaymentPopup')?.addEventListener('click', returnHomeAfterPayment);
+  $('dismissPaymentPopup')?.addEventListener('click', returnHomeAfterPayment);
 
   paymentSuccessPopup?.addEventListener(
 
