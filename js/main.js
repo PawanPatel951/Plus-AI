@@ -1812,9 +1812,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       ) {
 
-        registrationPayBtn.disabled =
-
-          !paymentAmountReady || paymentBusy;
+        updateRegistrationPayButton();
 
         resetPayLabel();
 
@@ -1828,307 +1826,54 @@ document.addEventListener('DOMContentLoaded', () => {
   // REGISTRATION FORM SUBMISSION
   // =====================================================
 
-  uploadForm?.addEventListener(
-
-    'submit',
-
-    async event => {
-
-      event.preventDefault();
-
-      if (paymentBusy || logoutBusy) return;
-
-      if (!loggedInUser || !sessionToken) {
-
-        openLoginForUpload();
-
-        return;
-
+  function registrationDetailsValid() {
+    return Boolean(loggedInUser && sessionToken && $('regName')?.value.trim() && $('regEmail')?.value.trim() && /^[6-9]\d{9}$/.test($('regPhone')?.value.trim() || '') && $('phoneModel')?.value.trim() && $('phoneModel').value.trim().length <= 100 && ['yes','need'].includes($('headMount')?.value) && uploadForm?.checkValidity());
+  }
+  function updateRegistrationPayButton() {
+    if (registrationPayBtn) registrationPayBtn.disabled = !registrationDetailsValid() || !paymentAmountReady || paymentBusy || checkingPayment || logoutBusy;
+  }
+  uploadForm?.addEventListener('input', updateRegistrationPayButton);
+  uploadForm?.addEventListener('change', updateRegistrationPayButton);
+  uploadForm?.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (paymentBusy || checkingPayment || logoutBusy) return;
+    if (!loggedInUser || !sessionToken) return openLoginForUpload();
+    if (!uploadForm.reportValidity() || !registrationDetailsValid() || !paymentAmountReady) return;
+    if (typeof window.Razorpay !== 'function') return showRegistrationStatus('error','Checkout unavailable. Refresh and retry.');
+    const token = sessionToken;
+    paymentBusy = true; updateRegistrationPayButton();
+    registrationPayBtn.textContent = 'Preparing Secure Payment...';
+    const release = () => { paymentBusy = false; resetPayLabel(); updateRegistrationPayButton(); };
+    try {
+      const result = await apiRequest({action:'createRegistrationPayment',token,phone:$('regPhone').value.trim(),phoneModel:$('phoneModel').value.trim(),headMount:$('headMount').value});
+      if (token !== sessionToken) { release(); return; }
+      if (!result.success) throw new Error(result.message || 'Payment unavailable.');
+      if (result.paid) { showPaymentSuccess(result); release(); return; }
+      if (!result.registrationId || Number(result.amount)!==250) throw new Error('Invalid payment configuration.');
+      storageSet(pendingPaymentKey(),result.registrationId);
+      // Existing pending payment links remain payable; never create a second order for them.
+      if (result.paymentUrl) {
+        const u = new URL(result.paymentUrl);
+        if (u.protocol !== 'https:' || u.username || u.password || !['rzp.io','razorpay.com','pages.razorpay.com','pay.razorpay.com'].includes(u.hostname)) throw new Error('Invalid checkout URL.');
+        location.assign(u.href); return;
       }
-
-      if (!uploadForm.reportValidity()) return;
-
-      if (!paymentAmountReady) {
-
-        showRegistrationStatus(
-
-          'error',
-
-          'Payment details are unavailable. Please reopen the form.'
-
-        );
-
-        return;
-
-      }
-
-      const phone =
-
-        $('regPhone')?.value.trim() || '';
-
-      const phoneModel =
-
-        $('phoneModel')?.value.trim() || '';
-
-      const headMount =
-
-        $('headMount')?.value || '';
-
-      // Validate mobile number
-
-      if (!/^[6-9]\d{9}$/.test(phone)) {
-
-        showRegistrationStatus(
-
-          'error',
-
-          'Please enter a valid 10-digit mobile number.'
-
-        );
-
-        return;
-
-      }
-
-      // Validate smartphone model
-
-      if (!phoneModel || phoneModel.length > 100) {
-
-        showRegistrationStatus(
-
-          'error',
-
-          'Please enter your smartphone model.'
-
-        );
-
-        return;
-
-      }
-
-      // Validate head mount
-
-      if (!['yes', 'need'].includes(headMount)) {
-
-        showRegistrationStatus(
-
-          'error',
-
-          'Please select your phone head mount option.'
-
-        );
-
-        return;
-
-      }
-
-      paymentBusy = true;
-
-      const activeToken = sessionToken;
-
-      let redirecting = false;
-
-      if (registrationPayBtn) {
-
-        registrationPayBtn.disabled = true;
-
-        registrationPayBtn.textContent =
-
-          'Preparing Secure Payment...';
-
-      }
-
-      showRegistrationStatus(
-
-        'loading',
-
-        'Saving your registration and preparing secure checkout...'
-
-      );
-
-      try {
-
-        const result = await apiRequest({
-
-          action: 'createRegistrationPayment',
-
-          token: activeToken,
-
-          phone: phone,
-
-          phoneModel: phoneModel,
-
-          headMount: headMount
-
-        });
-
-        if (activeToken !== sessionToken) return;
-
-        if (result.loginRequired === true) {
-
-          storageRemove(SESSION_KEY);
-
-          showLoggedOutUser();
-
-          openLoginForUpload();
-
-          return;
-
-        }
-
-        if (result.success !== true) {
-
-          throw new Error(
-
-            result.message ||
-
-            'Unable to create registration payment.'
-
-          );
-
-        }
-
-        // Existing verified payment
-
-        if (result.paid === true) {
-
-          showPaymentSuccess(result);
-
-          return;
-
-        }
-
-        if (
-
-          !result.registrationId ||
-
-          !result.paymentUrl
-
-        ) {
-
-          throw new Error(
-
-            'Payment reference is unavailable.'
-
-          );
-
-        }
-
-        if (Number(result.amount) !== Number(registrationAmount?.textContent.replace(/[^0-9.]/g, ''))) {
-          throw new Error('The saved payment amount differs from the current fee. Contact support before paying.');
-        }
-
-        // Validate Razorpay payment URL
-
-        const paymentUrl = new URL(
-
-          result.paymentUrl
-
-        );
-
-        const allowedHosts = [
-
-          'rzp.io',
-
-          'razorpay.com',
-
-          'pages.razorpay.com',
-
-          'pay.razorpay.com'
-
-        ];
-
-        if (
-
-          paymentUrl.protocol !== 'https:' ||
-
-          paymentUrl.username ||
-
-          paymentUrl.password ||
-
-          !allowedHosts.includes(paymentUrl.hostname)
-
-        ) {
-
-          throw new Error(
-
-            'Invalid payment gateway URL.'
-
-          );
-
-        }
-
-        // Save reference for verification after payment
-
-        storageSet(
-
-          pendingPaymentKey(),
-
-          result.registrationId
-
-        );
-
-        showRegistrationStatus(
-
-          'success',
-
-          'Redirecting to secure Razorpay checkout...'
-
-        );
-
-        // Redirect to Razorpay
-
-        window.location.assign(
-
-          paymentUrl.href
-
-        );
-
-        redirecting = true;
-
-      } catch (error) {
-
-        console.error(
-
-          'Registration Payment Error:',
-
-          error
-
-        );
-
-        showRegistrationStatus(
-
-          'error',
-
-          error.message ||
-
-          'Unable to continue to payment.'
-
-        );
-
-      } finally {
-
-        if (!redirecting) {
-
-          paymentBusy = false;
-
-          if (registrationPayBtn) {
-
-            registrationPayBtn.disabled =
-
-              !paymentAmountReady || !loggedInUser;
-
-            resetPayLabel();
-
-          }
-
-        }
-
-      }
-
-    }
-
-  );
+      if (!result.orderId || !result.keyId || result.amountPaise!==25000 || result.currency!=='INR') throw new Error('Invalid checkout order.');
+      let verifying = false;
+      const checkout = new window.Razorpay({key:result.keyId,order_id:result.orderId,amount:result.amountPaise,currency:'INR',name:'Plus AI',description:'Training & Development Fee',prefill:{name:loggedInUser.name,email:loggedInUser.email,contact:'+91'+$('regPhone').value.trim()},theme:{color:'#028853'},retry:{enabled:true},modal:{ondismiss(){if(verifying)return;release();showRegistrationStatus('info','Checkout closed. Checking payment status...');checkPendingRegistrationPayment();}},handler:async response=>{
+        verifying=true;
+        showRegistrationStatus('loading','Verifying payment. Please do not pay again.');
+        try {
+          const verified=await apiRequest({action:'verifyRegistrationPayment',token,registrationId:result.registrationId,razorpay_order_id:response.razorpay_order_id,razorpay_payment_id:response.razorpay_payment_id,razorpay_signature:response.razorpay_signature});
+          if(token!==sessionToken)return;
+          if(verified.success && verified.paid)showPaymentSuccess(verified);
+          else showRegistrationStatus('info','Payment confirmation pending. Please do not pay again.');
+        } catch (_) {showRegistrationStatus('info','Payment confirmation pending. Please do not pay again.');}
+        finally {release();if(token===sessionToken && storageGet(pendingPaymentKey()))checkPendingRegistrationPayment();}
+      }});
+      checkout.on('payment.failed',()=>showRegistrationStatus('error','Payment attempt failed. Retry in checkout.'));
+      checkout.open();
+    } catch(error){release();showRegistrationStatus('error',error.message || 'Payment service unavailable.');}
+  });
 
   // =====================================================
   // PAYMENT SUCCESS POPUP
@@ -2303,7 +2048,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     [
 
-      'razorpay_payment_id',
+      'razorpay_order_id',
+       'razorpay_payment_id',
 
       'razorpay_payment_link_id',
 
@@ -2384,6 +2130,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     checkingPayment = true;
+    updateRegistrationPayButton();
 
     const activeToken = sessionToken;
 
@@ -2445,7 +2192,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         result.paid === false &&
 
-        params.has('razorpay_payment_id')
+        (params.has('razorpay_payment_id') || Boolean(savedReference))
 
       ) {
 
@@ -2481,7 +2228,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         result.success !== true &&
 
-        params.has('razorpay_payment_id')
+        (params.has('razorpay_payment_id') || Boolean(savedReference))
 
       ) {
 
@@ -2511,7 +2258,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         activeToken === sessionToken &&
 
-        params.has('razorpay_payment_id') &&
+        (params.has('razorpay_payment_id') || Boolean(savedReference)) &&
 
         retryCount < 5
 
@@ -2533,7 +2280,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         activeToken === sessionToken &&
 
-        params.has('razorpay_payment_id')
+        (params.has('razorpay_payment_id') || Boolean(savedReference))
 
       ) {
 
@@ -2550,6 +2297,7 @@ document.addEventListener('DOMContentLoaded', () => {
     } finally {
 
       checkingPayment = false;
+      updateRegistrationPayButton();
 
     }
 
@@ -2583,8 +2331,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (registrationPayBtn) {
 
-        registrationPayBtn.disabled =
-          !paymentAmountReady;
+        updateRegistrationPayButton();
 
         resetPayLabel();
 
