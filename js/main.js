@@ -21,7 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // =====================================================
 
   const GOOGLE_SCRIPT_URL =
-    'https://script.google.com/macros/s/AKfycbxGDXNSawwJfbunXoW5WoB4RRa3ObR8k9bweumhjzPe9U5C8X4GfPr-nA8RX8hA80F8/exec';
+    'https://script.google.com/macros/s/AKfycbx2qGxm7E5nQeAuJgWLBlLATBGmdb9QUImaWTdOQobLY5sJCsbPK6zWcMsoKYLedynaEw/exec';
 
   const SESSION_KEY = 'plus_ai_session';
   const PROFILE_KEY = 'plus_ai_profile_v1';
@@ -3331,31 +3331,43 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(() => { if (sessionToken === token && loggedInUser && !creatorBusy && !creatorHistoryCache && !creatorHistoryFlight) creatorFetchHistory().catch(()=>{}); }, 600);
   }
 
-  function creatorStatus(message, error = false) { $('creatorStatus').textContent = message; $('creatorStatus').dataset.error = String(error); }
+  let creatorToastTimer;
+  function creatorToast(type, title, message, persistent = false) {
+    const wrap = $('creatorToastWrap'); if (!wrap) return;
+    clearTimeout(creatorToastTimer);
+    const card = document.createElement('div'); card.className = 'creator-toast ' + type;
+    const icon = document.createElement('span'); icon.className = 'creator-toast-symbol'; icon.setAttribute('aria-hidden','true'); icon.textContent = {success:'✓',error:'!',info:'i',warning:'!'}[type] || 'i';
+    const text = document.createElement('div'); const heading = document.createElement('strong'); heading.textContent = title;
+    const detail = document.createElement('p'); detail.textContent = message; text.append(heading,detail);
+    const close = document.createElement('button'); close.type = 'button'; close.textContent = '×'; close.setAttribute('aria-label','Dismiss notification'); close.onclick = () => card.remove();
+    card.append(icon,text,close); wrap.replaceChildren(card);
+    if (!persistent) creatorToastTimer = setTimeout(() => card.remove(), 4000);
+  }
+  function creatorStatus(message, error = false) { $('creatorStatus').textContent = message; $('creatorStatus').dataset.error = String(error); if(error) creatorToast('error','Unable to complete action',message); }
   function creatorStopCamera() {
     creatorCameraEpoch++;
     clearInterval(creatorTimer);
     if (creatorRecorder && creatorRecorder.state !== 'inactive') { creatorRecorder.onstop = null; creatorRecorder.stop(); }
     creatorRecorder = null;
     creatorStream?.getTracks().forEach(t => t.stop()); creatorStream = null;
-    $('creatorPreview').srcObject = null;
+    $('creatorPreview').srcObject = null; setHidden('creatorCameraPlaceholder',false); creatorModal.classList.remove('is-recording');
     $('creatorStart').disabled = true; $('creatorStop').disabled = true;
   }
   function creatorClear() {
-    creatorStopCamera(); creatorAllowed = false; creatorBlob = null; creatorRequestId = '';
+    $('creatorToastWrap')?.replaceChildren(); clearTimeout(creatorToastTimer); creatorStopCamera(); creatorAllowed = false; creatorBlob = null; creatorRequestId = '';
     if (creatorUrl) URL.revokeObjectURL(creatorUrl); creatorUrl = '';
     const v = $('creatorPreview'); v.pause(); v.removeAttribute('src'); v.load(); v.hidden = true;
     creatorHistoryUrls.forEach(u => URL.revokeObjectURL(u)); creatorHistoryUrls.clear(); $('creatorList').replaceChildren();
     $('creatorFile').value = ''; $('creatorConsent').checked = false; $('creatorFileInfo').textContent = ''; $('creatorTimer').textContent = '00:00'; $('creatorProgress').hidden = true; $('creatorSubmit').disabled = true;
   }
   function creatorUpdateSubmit() { $('creatorSubmit').disabled = creatorBusy || !creatorAllowed || !creatorBlob || !$('creatorTask').value || !$('creatorConsent').checked; }
-  function creatorSelectBlob(blob) {
+  function creatorSelectBlob(blob, recorded = false) {
     if (creatorUrl) URL.revokeObjectURL(creatorUrl); creatorUrl = ''; creatorBlob = null;
     const mime = (blob.type || '').split(';')[0];
-    if (!blob.size || blob.size > creatorMax || !['video/mp4','video/webm'].includes(mime)) { creatorStatus('Choose an MP4 or WebM video up to 10 MB.', true); creatorUpdateSubmit(); return; }
+    if (!blob.size || blob.size > creatorMax || !['video/mp4','video/webm'].includes(mime)) { creatorStatus('Choose an MP4 or WebM video up to 10 MB.', true); $('creatorPreview').hidden=true; $('creatorPreview').removeAttribute('src'); $('creatorFileInfo').textContent=''; creatorUpdateSubmit(); return; }
     creatorBlob = blob; creatorRequestId = crypto.randomUUID ? crypto.randomUUID() : Array.from(crypto.getRandomValues(new Uint8Array(20)),b=>b.toString(16).padStart(2,'0')).join('');
     creatorUrl = URL.createObjectURL(blob); const v = $('creatorPreview'); v.srcObject = null; v.src = creatorUrl; v.muted = false; v.controls = true; v.hidden = false;
-    $('creatorFileInfo').textContent = (blob.size / 1048576).toFixed(2) + ' MB · Ready for preview'; creatorStatus('Review your video before submitting.'); creatorUpdateSubmit();
+    $('creatorFileInfo').textContent = (blob.size / 1048576).toFixed(2) + ' MB · Ready for preview'; creatorStatus('Review your video before submitting.'); creatorToast('success',recorded?'Recording completed':'Video selected', 'Your video is ready to preview and submit.'); creatorUpdateSubmit();
   }
   async function creatorCall(action, extra = {}) { const token = sessionToken; if (!token) throw Error('Please sign in.'); const r = await apiRequest({action,token,...extra}); if (sessionToken !== token) throw Error('Account changed.'); if (!r.success) throw Error(r.message || 'Request failed.'); return r; }
   async function creatorOpen(mode, fromHero = false) {
@@ -3368,7 +3380,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setHidden('creatorTabs',true);
     creatorModal.querySelectorAll('.creator-tabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.creator===mode)));
     setHidden('creatorWork',true); setHidden('creatorHistory',true); setHidden('creatorRegistrationNotice',true); setHidden('creatorRetry',true); creatorStatus('Checking account access…'); openModal(creatorModal);
-    if (alreadyAllowed && mode === 'history') { $('creatorTitle').textContent = 'My Videos'; setHidden('creatorTabs',false); setHidden('creatorHistory',false); return creatorLoadHistory(epoch); }
+    if (alreadyAllowed) { creatorAllowed=true; $('creatorTitle').textContent={upload:'Upload Video',record:'Record Video',history:'My Videos'}[mode]; setHidden('creatorTabs',false); creatorStatus('Your account is approved.'); if(mode==='history'){setHidden('creatorHistory',false);return creatorLoadHistory(epoch);} setHidden('creatorWork',false);setHidden('creatorFileArea',mode!=='upload');setHidden('creatorCameraArea',mode!=='record');return; }
     try { const r = await creatorCall('creatorAccess', {purpose:'registration'}); if(epoch!==creatorEpoch)return;
       if (!r.allowed) { creatorShowRegistrationState(r); return; }
       creatorAllowed = true; $('creatorTitle').textContent = {upload:'Upload Video',record:'Record Video',history:'My Videos'}[mode]; setHidden('creatorTabs',false); creatorStatus('Your account is approved.');
@@ -3404,10 +3416,10 @@ document.addEventListener('DOMContentLoaded', () => {
       creatorStatus(r.videos.length?'Your latest submissions':'No videos submitted yet.');
     } catch(e) { if(visible()){ creatorRenderHistory([],epoch); creatorHistoryCache=null; creatorStatus(e.message,true); } }
   }
-  async function creatorEnableCamera(){if(creatorBusy||!creatorAllowed)return;const epoch=creatorEpoch;creatorStopCamera();const cameraEpoch=creatorCameraEpoch;creatorBlob=null;creatorUpdateSubmit();if(creatorUrl)URL.revokeObjectURL(creatorUrl);creatorUrl='';const v=$('creatorPreview');v.removeAttribute('src');v.hidden=true;try{if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)throw Error('Camera recording requires HTTPS and a supported browser. Use Upload Video instead.');const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:creatorFacing},width:{ideal:640},height:{ideal:480}},audio:false});if(epoch!==creatorEpoch||cameraEpoch!==creatorCameraEpoch||creatorMode!=='record'){stream.getTracks().forEach(t=>t.stop());return;}creatorStream=stream;v.srcObject=stream;v.controls=false;v.muted=true;v.hidden=false;await v.play();$('creatorStart').disabled=false;creatorStatus('Camera ready. Recording is silent.');}catch(e){if(epoch===creatorEpoch&&cameraEpoch===creatorCameraEpoch){creatorStopCamera();creatorStatus('Camera unavailable: '+e.message,true);}}}
+  async function creatorEnableCamera(){if(creatorBusy||!creatorAllowed||creatorRecorder?.state==='recording')return;const epoch=creatorEpoch;creatorStopCamera();creatorToast('info','Opening camera','Allow camera access if prompted.',true);const cameraEpoch=creatorCameraEpoch;creatorBlob=null;creatorUpdateSubmit();if(creatorUrl)URL.revokeObjectURL(creatorUrl);creatorUrl='';const v=$('creatorPreview');v.removeAttribute('src');v.hidden=true;try{if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)throw Error('Camera recording requires HTTPS and a supported browser. Use Upload Video instead.');const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:creatorFacing},width:{ideal:640},height:{ideal:480}},audio:false});if(epoch!==creatorEpoch||cameraEpoch!==creatorCameraEpoch||creatorMode!=='record'){stream.getTracks().forEach(t=>t.stop());return;}creatorStream=stream;v.srcObject=stream;v.controls=false;v.muted=true;v.hidden=false;await v.play();if(epoch!==creatorEpoch||cameraEpoch!==creatorCameraEpoch)return;setHidden('creatorCameraPlaceholder',true);$('creatorStart').disabled=false;creatorStatus('Camera ready. Recording is silent.');creatorToast('success','Camera ready','You can now start recording.');}catch(e){if(epoch===creatorEpoch&&cameraEpoch===creatorCameraEpoch){creatorStopCamera();creatorStatus('Camera unavailable: '+e.message,true);}}}
   $('creatorCamera').addEventListener('click',creatorEnableCamera);
   $('creatorSwitch').addEventListener('click',()=>{if(creatorRecorder?.state==='recording')return;creatorFacing=creatorFacing==='environment'?'user':'environment';creatorEnableCamera();});
-  $('creatorStart').addEventListener('click',()=>{if(!creatorStream||creatorRecorder?.state==='recording')return;const epoch=creatorEpoch;try{const mime=['video/webm;codecs=vp8','video/mp4','video/webm'].find(t=>MediaRecorder.isTypeSupported(t));const rec=new MediaRecorder(creatorStream,{...(mime?{mimeType:mime}:{}),videoBitsPerSecond:500000});creatorRecorder=rec;const chunks=[];let bytes=0;const start=Date.now();rec.ondataavailable=e=>{if(e.data.size){chunks.push(e.data);bytes+=e.data.size;}if(bytes>=creatorMax-256*1024&&rec.state==='recording')rec.stop();};rec.onstop=()=>{clearInterval(creatorTimer);if(epoch!==creatorEpoch)return;const blob=new Blob(chunks,{type:rec.mimeType.split(';')[0]});creatorStopCamera();creatorSelectBlob(blob);};rec.onerror=()=>{creatorStopCamera();creatorStatus('Recording failed. Try again.',true);};rec.start(1000);$('creatorStart').disabled=true;$('creatorStop').disabled=false;creatorTimer=setInterval(()=>{const s=Math.floor((Date.now()-start)/1000);$('creatorTimer').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');if(s>=120&&rec.state==='recording')rec.stop();},250);creatorStatus('Recording… maximum 2 minutes or 10 MB.');}catch(e){creatorStatus(e.message,true);}});
+  $('creatorStart').addEventListener('click',()=>{if(!creatorStream||creatorRecorder?.state==='recording')return;const epoch=creatorEpoch;try{const mime=['video/webm;codecs=vp8','video/mp4','video/webm'].find(t=>MediaRecorder.isTypeSupported(t));const rec=new MediaRecorder(creatorStream,{...(mime?{mimeType:mime}:{}),videoBitsPerSecond:500000});creatorRecorder=rec;const chunks=[];let bytes=0;const start=Date.now();rec.ondataavailable=e=>{if(e.data.size){chunks.push(e.data);bytes+=e.data.size;}if(bytes>=creatorMax-256*1024&&rec.state==='recording')rec.stop();};rec.onstop=()=>{clearInterval(creatorTimer);if(epoch!==creatorEpoch)return;const blob=new Blob(chunks,{type:rec.mimeType.split(';')[0]});creatorStopCamera();creatorSelectBlob(blob,true);if(creatorBlob)setHidden('creatorCameraPlaceholder',true);};rec.onerror=()=>{creatorStopCamera();creatorStatus('Recording failed. Try again.',true);};rec.start(1000);$('creatorStart').disabled=true;$('creatorStop').disabled=false;creatorTimer=setInterval(()=>{const s=Math.floor((Date.now()-start)/1000);$('creatorTimer').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');if(s>=120&&rec.state==='recording')rec.stop();},250);creatorModal.classList.add('is-recording');creatorStatus('Recording… maximum 2 minutes or 10 MB.');creatorToast('info','Recording started','Your video is now recording.');}catch(e){creatorStatus(e.message,true);}});
   $('creatorStop').addEventListener('click',()=>{if(creatorRecorder?.state==='recording')creatorRecorder.stop();});
   $('creatorFile').addEventListener('change',e=>{if(e.target.files[0])creatorSelectBlob(e.target.files[0]);});
   $('creatorConsent').addEventListener('change',creatorUpdateSubmit);$('creatorTask').addEventListener('change',creatorUpdateSubmit);
@@ -3415,7 +3427,7 @@ document.addEventListener('DOMContentLoaded', () => {
   $('creatorRetry').addEventListener('click',()=>creatorOpen(creatorMode||'upload',true));
   $('creatorLater').addEventListener('click',()=>closeModal(creatorModal));
   $('creatorRefresh').addEventListener('click',()=>creatorLoadHistory());
-  $('creatorSubmit').addEventListener('click',async()=>{if(creatorBusy||!creatorBlob||!creatorAllowed||!$('creatorConsent').checked||!$('creatorTask').value)return;creatorBusy=true;creatorUpdateSubmit();const epoch=creatorEpoch;const progress=$('creatorProgress');progress.hidden=false;progress.removeAttribute('value');creatorStatus('Preparing and sending video. Please keep this window open.');try{const blob=creatorBlob;const base64=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(',')[1]);reader.onerror=reject;reader.readAsDataURL(blob);});const result=await creatorCall('submitCreatorVideo',{task:$('creatorTask').value,mime:blob.type.split(';')[0],base64,consent:true,requestId:creatorRequestId});if(epoch!==creatorEpoch)return;progress.value=100;creatorInvalidateHistory();creatorWarmHistory();creatorBlob=null;creatorStatus('Video submitted successfully. ID: '+result.id);$('creatorFileInfo').textContent='Pending Review';}catch(e){if(epoch===creatorEpoch)creatorStatus('Upload not confirmed. Retry with the same video. '+e.message,true);}finally{creatorBusy=false;creatorUpdateSubmit();progress.hidden=true;}});
+  $('creatorSubmit').addEventListener('click',async()=>{if(creatorBusy||!creatorBlob||!creatorAllowed||!$('creatorConsent').checked||!$('creatorTask').value)return;creatorBusy=true;creatorUpdateSubmit();const epoch=creatorEpoch;const progress=$('creatorProgress');progress.hidden=false;progress.removeAttribute('value');creatorStatus('Preparing and sending video. Please keep this window open.');creatorToast('info','Uploading video','Keep this window open until upload is confirmed.',true);try{const blob=creatorBlob;const base64=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(',')[1]);reader.onerror=reject;reader.readAsDataURL(blob);});const result=await creatorCall('submitCreatorVideo',{task:$('creatorTask').value,mime:blob.type.split(';')[0],base64,consent:true,requestId:creatorRequestId});if(epoch!==creatorEpoch)return;progress.value=100;creatorInvalidateHistory();creatorWarmHistory();creatorBlob=null;creatorStatus('Video submitted successfully. ID: '+result.id);$('creatorFileInfo').textContent='Pending Review';creatorToast('success','Video submitted','Your video has been received and is pending review.');}catch(e){if(epoch===creatorEpoch)creatorStatus('Upload not confirmed. Retry with the same video. '+e.message,true);}finally{creatorBusy=false;creatorUpdateSubmit();progress.hidden=true;}});
   document.addEventListener('click',e=>{const btn=e.target.closest('[data-creator]');if(btn){e.preventDefault();creatorOpen(btn.dataset.creator);}});
   window.addEventListener('pagehide',()=>{creatorEpoch++;creatorClear();});
 
